@@ -1,0 +1,2836 @@
+{
+  "metadata": {
+    "project": "Prostho Failure Forensics — Complete Verified Knowledge Base",
+    "version": "1.0.0",
+    "verification_standard": "100% grounded in peer-reviewed PubMed Central (PMC) prosthodontic literature",
+    "scoring_algorithm": {
+      "formula": "raw_score(cause) = max(0, base_weight + sum(matched_supporting_deltas) + sum(matched_refuting_deltas))",
+      "normalization": "probability_pct(cause) = (raw_score(cause) / sum(all_candidate_raw_scores)) * 100",
+      "tree_structure": {
+        "root": "Failure Mode (failure_mode_id)",
+        "branches": [
+          "Design & Preparation",
+          "Material & Manufacturing",
+          "Cementation & Bonding",
+          "Occlusion & Patient Factors",
+          "Biological & Foundation"
+        ],
+        "leaves": "Specific Root Cause Rules (rule_id)"
+      }
+    },
+    "counts": {
+      "restoration_types": 10,
+      "materials": 11,
+      "failure_modes": 13,
+      "failure_tree_branches": 5,
+      "weighted_rules": 38,
+      "confirmatory_test_protocols": 7,
+      "verified_pmc_sources": 56
+    }
+  },
+  "restoration_types": [
+    {
+      "id": "FULL_CROWN",
+      "name": "Full-Coverage Single Crown (Anterior / Posterior)",
+      "category": "Fixed Tooth-Supported",
+      "typical_materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "5Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE",
+        "ZLS",
+        "PFM",
+        "PICN",
+        "CAST_METAL"
+      ],
+      "key_design_specs": "Occlusal reduction 1.5 mm (minimum 0.5 mm for monolithic 3Y-TZP); axial reduction 1.0–1.5 mm; 4–6° taper; marginal gap <120 µm; SCTA clearance ≥2.0–2.5 mm from alveolar crest.",
+      "primary_failure_modes": [
+        "BULK_FRACTURE",
+        "VENEER_CHIPPING",
+        "DEBONDING",
+        "MARGINAL_GAP",
+        "SECONDARY_CARIES",
+        "ENDODONTIC_COMPLICATION",
+        "PERIODONTAL_SCTA",
+        "WEAR_DEGRADATION"
+      ],
+      "source_ids": [
+        "PMC11245382",
+        "PMC8445422",
+        "PMC11089581",
+        "PMC13544153"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245382/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8445422/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11089581/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13544153/"
+      ]
+    },
+    {
+      "id": "FDP_BRIDGE",
+      "name": "Fixed Dental Prosthesis / Bridge (Conventional, Cantilever, Resin-Bonded)",
+      "category": "Fixed Tooth-Supported",
+      "typical_materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "PFM",
+        "LITHIUM_DISILICATE"
+      ],
+      "key_design_specs": "Minimum posterior 3-unit zirconia connector area ≥6.25 mm² (higher for long spans); avoid 5Y-PSZ in multi-unit posterior bridges; single-retainer cantilever preferred for high-strength ceramic RBFDPs.",
+      "primary_failure_modes": [
+        "BULK_FRACTURE",
+        "VENEER_CHIPPING",
+        "DEBONDING",
+        "SECONDARY_CARIES",
+        "ENDODONTIC_COMPLICATION",
+        "PERIODONTAL_SCTA"
+      ],
+      "source_ids": [
+        "PMC11245382",
+        "PMC13706294",
+        "PMC3271854",
+        "PMC6429574"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245382/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706294/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3271854/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6429574/"
+      ]
+    },
+    {
+      "id": "VENEER",
+      "name": "Laminate Veneer (Conventional & Minimal-Prep/No-Prep)",
+      "category": "Fixed Tooth-Supported (Adhesive)",
+      "typical_materials": [
+        "LITHIUM_DISILICATE",
+        "FELDSPATHIC",
+        "LEUCITE",
+        "ZLS",
+        "PICN"
+      ],
+      "key_design_specs": "Enamel-confined preparation maximizes adhesive durability; palatal chamfer distributes incisal stress; typical thickness 0.3–0.7 mm (lithium disilicate reliable even with >2 mm incisal edge loss).",
+      "primary_failure_modes": [
+        "BULK_FRACTURE",
+        "VENEER_CHIPPING",
+        "DEBONDING",
+        "AESTHETIC_STAINING",
+        "MARGINAL_GAP"
+      ],
+      "source_ids": [
+        "PMC8589618",
+        "PMC12500350",
+        "PMC11595911"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8589618/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500350/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11595911/"
+      ]
+    },
+    {
+      "id": "INLAY_ONLAY_OVERLAY",
+      "name": "Partial-Coverage Indirect Restoration (Inlay, Onlay, Overlay, Occlusal Veneer)",
+      "category": "Fixed Tooth-Supported (Adhesive)",
+      "typical_materials": [
+        "LITHIUM_DISILICATE",
+        "ZLS",
+        "LEUCITE",
+        "FELDSPATHIC",
+        "PICN",
+        "RESIN_NANOCERAMIC"
+      ],
+      "key_design_specs": "Adhesively bonded lithium disilicate occlusal veneers perform reliably at 0.7–1.0 mm; selective enamel etching improves fracture resistance; rounded internal line angles reduce stress concentration.",
+      "primary_failure_modes": [
+        "BULK_FRACTURE",
+        "DEBONDING",
+        "SECONDARY_CARIES",
+        "ENDODONTIC_COMPLICATION",
+        "MARGINAL_GAP",
+        "WEAR_DEGRADATION"
+      ],
+      "source_ids": [
+        "PMC9520648",
+        "PMC9677648",
+        "PMC9760166"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9520648/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9677648/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9760166/"
+      ]
+    },
+    {
+      "id": "ENDOCROWN",
+      "name": "Endocrown (Endodontically Treated Posterior Tooth)",
+      "category": "Fixed Tooth-Supported (Adhesive)",
+      "typical_materials": [
+        "LITHIUM_DISILICATE",
+        "ZLS",
+        "PICN",
+        "3Y_TZP"
+      ],
+      "key_design_specs": "Pulp-chamber macromechanical retention combined with adhesive luting; butt-joint margin 1.0–1.5 mm; outperforms intracanal posts in several low-bias systematic reviews.",
+      "primary_failure_modes": [
+        "DEBONDING",
+        "BULK_FRACTURE",
+        "ROOT_POST_FAILURE",
+        "SECONDARY_CARIES"
+      ],
+      "source_ids": [
+        "PMC8888057",
+        "PMC6825739"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8888057/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6825739/"
+      ]
+    },
+    {
+      "id": "POST_AND_CORE",
+      "name": "Post-and-Core Restoration (Glass Fiber Post vs. Cast Metal Post)",
+      "category": "Foundation / Endodontically Treated Tooth",
+      "typical_materials": [
+        "FIBER_POST_COMPOSITE",
+        "CAST_METAL"
+      ],
+      "key_design_specs": "Minimum 1.5–2.0 mm circumferential dentin ferrule; ≥6 mm post length with ≥5 mm apical gutta-percha seal; thin, uniform resin cement film (customize post in flared canals to minimize C-factor).",
+      "primary_failure_modes": [
+        "ROOT_POST_FAILURE",
+        "DEBONDING",
+        "ENDODONTIC_COMPLICATION",
+        "SECONDARY_CARIES"
+      ],
+      "source_ids": [
+        "PMC11946697",
+        "PMC10215107",
+        "PMC12788581"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946697/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10215107/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12788581/"
+      ]
+    },
+    {
+      "id": "IMPLANT_CROWN",
+      "name": "Implant-Supported Single Crown (Screw-Retained & Cement-Retained)",
+      "category": "Fixed Implant-Supported",
+      "typical_materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE",
+        "PFM",
+        "PICN",
+        "RESIN_NANOCERAMIC"
+      ],
+      "key_design_specs": "Absence of periodontal ligament increases impact stress; custom abutment preferred over stock prefabricated abutment; screw-retained reduces cement-induced peri-implantitis; optimal resin-matrix crown thickness ~2 mm.",
+      "primary_failure_modes": [
+        "IMPLANT_MECHANICAL",
+        "IMPLANT_BIOLOGICAL",
+        "VENEER_CHIPPING",
+        "BULK_FRACTURE",
+        "DEBONDING"
+      ],
+      "source_ids": [
+        "PMC12788577",
+        "PMC8928153",
+        "PMC10286427"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12788577/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8928153/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286427/"
+      ]
+    },
+    {
+      "id": "IMPLANT_FDP",
+      "name": "Implant-Supported Multi-Unit Bridge & Full-Arch Prosthesis",
+      "category": "Fixed Implant-Supported",
+      "typical_materials": [
+        "3Y_TZP",
+        "LAYERED_ZIRCONIA",
+        "PFM",
+        "CAST_METAL",
+        "PMMA_POLYMERS"
+      ],
+      "key_design_specs": "Passive fit of framework is critical; veneering material fracture is among the most frequent lab-requiring mechanical complications; 12.7% screw loosening rate at 5 years across implant FDPs.",
+      "primary_failure_modes": [
+        "IMPLANT_MECHANICAL",
+        "VENEER_CHIPPING",
+        "BULK_FRACTURE",
+        "IMPLANT_BIOLOGICAL",
+        "WEAR_DEGRADATION"
+      ],
+      "source_ids": [
+        "PMC8474706",
+        "PMC13016571",
+        "PMC6429574"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8474706/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13016571/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6429574/"
+      ]
+    },
+    {
+      "id": "RPD",
+      "name": "Removable Partial Denture (Co-Cr Cast Framework, Acrylic, Flexible Polyamide)",
+      "category": "Removable",
+      "typical_materials": [
+        "CAST_METAL",
+        "PMMA_POLYMERS"
+      ],
+      "key_design_specs": "Co-Cr framework requires proper clasp undercut calibration and rest seats; flexible polyamide RPDs show higher base discoloration, clasp fracture, tooth debonding, and >50% replacement after 2 years.",
+      "primary_failure_modes": [
+        "REMOVABLE_FAILURE",
+        "AESTHETIC_STAINING",
+        "PERIODONTAL_SCTA",
+        "SECONDARY_CARIES"
+      ],
+      "source_ids": [
+        "PMC4945339",
+        "PMC10422349",
+        "PMC7766189"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4945339/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10422349/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7766189/"
+      ]
+    },
+    {
+      "id": "COMPLETE_DENTURE_PROVISIONAL",
+      "name": "Complete Dentures & Interim/Provisional Restorations",
+      "category": "Removable & Provisional",
+      "typical_materials": [
+        "PMMA_POLYMERS"
+      ],
+      "key_design_specs": "Heat-cured/milled PMMA outperforms cold-cured acrylic in flexural strength (92.84 vs 84.40 MPa) and fracture toughness (2.06 vs 1.63 MN/m^1.5); surface defects as small as 16 µm sharply reduce impact strength; CAD/CAM HIPC/PMMA provisionals resist fracture and staining better than chairside bis-acryl.",
+      "primary_failure_modes": [
+        "REMOVABLE_FAILURE",
+        "BULK_FRACTURE",
+        "AESTHETIC_STAINING",
+        "WEAR_DEGRADATION"
+      ],
+      "source_ids": [
+        "PMC10422349",
+        "PMC12653065"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10422349/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12653065/"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "3Y_TZP",
+      "name": "Monolithic 3Y-TZP Zirconia (3 mol% Yttria Tetragonal Zirconia)",
+      "class": "Polycrystalline Oxide Ceramic",
+      "flexural_strength_mpa": "900–1406 MPa (mean biaxial 1406.5 ± 133.3 MPa; literature range 500–1200+ MPa)",
+      "fracture_toughness_mpa_m05": "5.0–10.0 MPa·m^0.5",
+      "elastic_modulus_gpa": "~210 GPa",
+      "min_thickness_mm": "0.5–1.0 mm occlusal (withstands up to 900 N at 0.5 mm); 3-unit posterior FPD connector ≥6.25 mm²",
+      "bonding_protocol": "Non-etchable with HF. Al2O3 air-particle abrasion (APA) + 10-MDP phosphate monomer primer + dual-cure resin cement (≥40 s light cure/surface); conventional cement permissible if retentive prep.",
+      "antagonist_wear": "Mechanically polished unglazed 3Y-TZP shows lowest enamel wear (0.124 mm); glazed zirconia shows highest enamel wear (0.272 mm).",
+      "primary_vulnerabilities": "Debonding without APA+10-MDP; low-temperature degradation (LTD) after unpolished chairside grinding; light attenuation causing under-cured resin cement.",
+      "source_ids": [
+        "PMC13706294",
+        "PMC11245382",
+        "PMC6610968",
+        "PMC11534439",
+        "PMC10842315",
+        "PMC5308066"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706294/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245382/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6610968/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11534439/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842315/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308066/"
+      ]
+    },
+    {
+      "id": "4Y_PSZ",
+      "name": "Translucent 4Y-PSZ Zirconia (4 mol% Yttria Partially Stabilized)",
+      "class": "Polycrystalline Oxide Ceramic",
+      "flexural_strength_mpa": "1146.9 ± 215.9 MPa (biaxial)",
+      "fracture_toughness_mpa_m05": "Intermediate (lower than 3Y-TZP due to higher cubic phase)",
+      "elastic_modulus_gpa": "~210 GPa",
+      "min_thickness_mm": "0.8–1.0 mm occlusal; up to 3-unit posterior FDPs with robust connectors",
+      "bonding_protocol": "APA + 10-MDP primer + dual-cure resin cement (≥40 s/surface).",
+      "antagonist_wear": "Low when mechanically polished; increased if rough/glazed.",
+      "primary_vulnerabilities": "Lower Weibull modulus (m=6.2 vs 12.6 for 3Y-TZP) and higher sensitivity to surface defects than 3Y-TZP; avoid undersized long-span connectors.",
+      "source_ids": [
+        "PMC13706294",
+        "PMC8712112",
+        "PMC10842315"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706294/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8712112/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842315/"
+      ]
+    },
+    {
+      "id": "5Y_PSZ",
+      "name": "Ultra-Translucent 5Y-PSZ Zirconia (5 mol% Yttria High-Cubic)",
+      "class": "Polycrystalline Oxide Ceramic",
+      "flexural_strength_mpa": "657.0 ± 137.5 MPa (biaxial)",
+      "fracture_toughness_mpa_m05": "Lowest among zirconia grades (minimal transformation toughening)",
+      "elastic_modulus_gpa": "~210 GPa",
+      "min_thickness_mm": "1.0–1.5 mm occlusal; restricted to anterior/premolar single crowns and short anterior FDPs",
+      "bonding_protocol": "Strict adhesive bonding recommended: low-pressure APA + 10-MDP primer + resin cement.",
+      "antagonist_wear": "Low when mirror-polished; susceptible to strength drop if ground/adjusted without proper polishing.",
+      "primary_vulnerabilities": "Lowest fatigue strength, lowest Weibull modulus (m=4.9), and highest strength degradation among zirconia grades; contraindicated for long-span posterior bridges or heavy bruxism.",
+      "source_ids": [
+        "PMC13706294",
+        "PMC8712112",
+        "PMC7103507"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706294/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8712112/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7103507/"
+      ]
+    },
+    {
+      "id": "LAYERED_ZIRCONIA",
+      "name": "Layered (Porcelain-Veneered) Zirconia (PFZ)",
+      "class": "Bilayered Oxide-Core / Glass-Veneer Ceramic",
+      "flexural_strength_mpa": "Core >900 MPa; veneering porcelain ~70–100 MPa",
+      "fracture_toughness_mpa_m05": "Veneering porcelain ~50% lower K_Ic than PFM porcelain (lacks leucite reinforcement)",
+      "elastic_modulus_gpa": "Core ~210 GPa / Veneer ~65–70 GPa",
+      "min_thickness_mm": "1.5–2.0 mm total; unsupported veneering ceramic MUST NOT exceed 1.5 mm",
+      "bonding_protocol": "Core: APA + 10-MDP + resin cement (or conventional if retentive). Lab interface requires slow cooling & anatomical core support.",
+      "antagonist_wear": "Moderate to high when glazed veneering porcelain contacts enamel.",
+      "primary_vulnerabilities": "Veneer chipping/delamination accounts for 71.43% of layered zirconia failures (6–15% at 3–5 yrs vs 2.7–5.5% for PFM at 10–15 yrs) due to unsupported veneer >1.5 mm, CTE mismatch, and rapid cooling.",
+      "source_ids": [
+        "PMC11857140",
+        "PMC5608052",
+        "PMC9972857",
+        "PMC13544153"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11857140/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5608052/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9972857/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13544153/"
+      ]
+    },
+    {
+      "id": "LITHIUM_DISILICATE",
+      "name": "Lithium Disilicate Glass-Ceramic (e.g., IPS e.max CAD/Press)",
+      "class": "Highly Filled Glass-Ceramic (~65–70 vol% Li2Si2O5)",
+      "flexural_strength_mpa": "350–400 MPa (literature range 300–500 MPa)",
+      "fracture_toughness_mpa_m05": "2.9 MPa·m^0.5",
+      "elastic_modulus_gpa": "~95 GPa",
+      "min_thickness_mm": "1.5 mm posterior full crown occlusal (1.0 mm deep chamfer); 0.7–1.0 mm adhesively bonded occlusal veneers",
+      "bonding_protocol": "HF acid etching (5% for 20 s) + silane coupling agent + adhesive resin cement.",
+      "antagonist_wear": "Statistically higher enamel wear (0.238 mm) than polished monolithic zirconia; avoid unguarded use in severe bruxers.",
+      "primary_vulnerabilities": "Bulk fracture when <1.0 mm in high-load posterior zones or under parafunction; debonding if HF/silane skipped; improper crystallization furnace program.",
+      "source_ids": [
+        "PMC7084775",
+        "PMC8461086",
+        "PMC5741445",
+        "PMC9760166",
+        "PMC5308066",
+        "PMC8230546"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7084775/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461086/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741445/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9760166/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308066/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8230546/"
+      ]
+    },
+    {
+      "id": "ZLS",
+      "name": "Zirconia-Reinforced Lithium Silicate (ZLS, e.g., Vita Suprinity, Celtra Duo)",
+      "class": "Zirconia-Reinforced Glass-Ceramic",
+      "flexural_strength_mpa": "443.63 ± 38.90 MPa (Vita Suprinity)",
+      "fracture_toughness_mpa_m05": "2.31 ± 0.17 MPa·m^0.5",
+      "elastic_modulus_gpa": "70.44 ± 1.97 GPa",
+      "min_thickness_mm": "1.5 mm recommended posterior occlusal (load drops significantly at 1.0 mm)",
+      "bonding_protocol": "HF acid etching + silane coupling agent + adhesive resin cement.",
+      "antagonist_wear": "Comparable to lithium disilicate.",
+      "primary_vulnerabilities": "Sensitive to occlusal thickness reduction (1.0 mm vs 1.5 mm significantly lowers fracture load) and crystallization firing errors.",
+      "source_ids": [
+        "PMC6182519",
+        "PMC5741445",
+        "PMC11122281"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6182519/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741445/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122281/"
+      ]
+    },
+    {
+      "id": "LEUCITE",
+      "name": "Leucite-Reinforced Glass-Ceramic (e.g., IPS Empress)",
+      "class": "Moderately/Highly Filled Glass-Ceramic (up to 45% leucite)",
+      "flexural_strength_mpa": "120–160 MPa (commercial benchmark ~138 MPa; glazed 152.9 MPa vs polished 82.8 MPa)",
+      "fracture_toughness_mpa_m05": "~1.3 MPa·m^0.5",
+      "elastic_modulus_gpa": "~65 GPa",
+      "min_thickness_mm": "1.5 mm occlusal for onlays/crowns; anterior veneers 0.5–0.7 mm",
+      "bonding_protocol": "HF acid etching + silane + adhesive resin cement (strictly adhesive).",
+      "antagonist_wear": "Moderate; higher when glazed vs finely polished.",
+      "primary_vulnerabilities": "Low flexural strength limits use to anterior teeth and low-stress single restorations; brittle fracture under posterior occlusal loads.",
+      "source_ids": [
+        "PMC7084775",
+        "PMC8461086",
+        "PMC9972857",
+        "PMC10455074"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7084775/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461086/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9972857/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10455074/"
+      ]
+    },
+    {
+      "id": "FELDSPATHIC",
+      "name": "Feldspathic Porcelain (Predominantly Glass Ceramic)",
+      "class": "Silicate Glass Ceramic (<17% crystalline filler)",
+      "flexural_strength_mpa": "60–100 MPa",
+      "fracture_toughness_mpa_m05": "~0.8–1.0 MPa·m^0.5",
+      "elastic_modulus_gpa": "~60–70 GPa",
+      "min_thickness_mm": "0.3–0.5 mm bonded strictly to enamel (anterior veneers only; not recommended for posterior full crowns)",
+      "bonding_protocol": "HF acid etching (4–9.5% for 60 s) + silane + light-cure resin cement on etched enamel.",
+      "antagonist_wear": "High toothbrushing wear resistance; abrasive to opposing enamel if left rough.",
+      "primary_vulnerabilities": "High chipping and cohesive fracture risk if bonded to dentin (>50% dentin exposure), unsupported incisal edges, or posterior load zones.",
+      "source_ids": [
+        "PMC8461086",
+        "PMC9314004",
+        "PMC11595911",
+        "PMC9972857"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461086/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9314004/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11595911/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9972857/"
+      ]
+    },
+    {
+      "id": "PFM",
+      "name": "Porcelain-Fused-to-Metal (Co-Cr / Ni-Cr / Noble Alloy + Feldspathic Veneer)",
+      "class": "Metal-Ceramic Composite",
+      "flexural_strength_mpa": "Metal substructure >500–800 MPa; metal-ceramic bond strength 45.8–71 MPa (ISO 9693 min ≥25 MPa)",
+      "fracture_toughness_mpa_m05": "Ductile metal core; brittle porcelain veneer",
+      "elastic_modulus_gpa": "Co-Cr ~200–220 GPa",
+      "min_thickness_mm": "1.5–2.0 mm total (porcelain thickness should not exceed 2.0 mm)",
+      "bonding_protocol": "Conventional (GIC/RMGIC/zinc phosphate) or resin cement; metal-porcelain bond relies on oxide layer + CTE match (metal CTE slightly > porcelain).",
+      "antagonist_wear": "0.157 mm enamel wear (higher than polished zirconia, lower than glazed zirconia/lithium disilicate).",
+      "primary_vulnerabilities": "Porcelain chipping (2.7–5.5% over 10–15 yrs), oxide-layer contamination causing adhesive delamination, opaque/metal collar aesthetic show-through.",
+      "source_ids": [
+        "PMC5608052",
+        "PMC9972857",
+        "PMC7766189",
+        "PMC5308066",
+        "PMC13544153"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5608052/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9972857/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7766189/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308066/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13544153/"
+      ]
+    },
+    {
+      "id": "PICN_RNC",
+      "name": "Hybrid / Resin-Matrix Ceramics (PICN e.g., Vita Enamic; Resin Nanoceramic e.g., Lava Ultimate)",
+      "class": "Polymer-Infiltrated Ceramic Network (86 wt% ceramic / 14 wt% UDMA) & Nanoceramic",
+      "flexural_strength_mpa": "150–160 MPa (Vita Enamic); ~200 MPa (Lava Ultimate)",
+      "fracture_toughness_mpa_m05": "~1.5 MPa·m^0.5 (dual-network crack-stop behavior)",
+      "elastic_modulus_gpa": "~30 GPa (PICN) / ~12–15 GPa (RNC) — close to dentin",
+      "min_thickness_mm": "1.0–1.5 mm (2.0 mm optimal for resin-matrix implant crowns; 3.0 mm increases irreparable split fractures)",
+      "bonding_protocol": "PICN: HF etching + silane + resin cement. RNC: Al2O3 air-abrasion + silane/universal adhesive + resin cement.",
+      "antagonist_wear": "Enamel-like abrasion protecting antagonist; higher toothbrushing roughness degradation than glass ceramics.",
+      "primary_vulnerabilities": "Cohesive fracture under high posterior loads (lower fracture load than lithium disilicate); debonding if intaglio conditioning omitted; faster surface gloss loss/staining.",
+      "source_ids": [
+        "PMC12500350",
+        "PMC5741445",
+        "PMC10286427",
+        "PMC9972857"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500350/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741445/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286427/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9972857/"
+      ]
+    },
+    {
+      "id": "PMMA_POLYMERS",
+      "name": "Polymeric Denture, Provisional & Metallic RPD Framework Materials (PMMA, HIPC, Polyamide, Co-Cr)",
+      "class": "Polymers & Base-Metal Alloys",
+      "flexural_strength_mpa": "Heat-cured PMMA 92.84 ± 4.73 MPa; Cold-cured PMMA 84.40 ± 1.68 MPa; Microwave PMMA 109.63 ± 5.31 MPa; HIPC provisional Fmax 2068.9 N vs PMMA 1215.8 N",
+      "fracture_toughness_mpa_m05": "Heat-cured PMMA 2.06 ± 0.17 MN·m^-1.5; Cold-cured 1.63 ± 0.10 MN·m^-1.5",
+      "elastic_modulus_gpa": "PMMA ~2.5–3.0 GPa; Co-Cr ~200 GPa",
+      "min_thickness_mm": "Denture base ≥2.0–2.5 mm; provisional crown 1.5 mm occlusal / 1.0 mm axial",
+      "bonding_protocol": "Mechanical/chemical PMMA-to-acrylic-tooth bond (monomer wetting, diatoric holes); provisional cementation.",
+      "antagonist_wear": "Low antagonist wear; high material wear and water sorption over time.",
+      "primary_vulnerabilities": "PMMA cyclic fatigue midline fracture (notches ≥16 µm slash impact strength), residual monomer leaching/biodegradation, polyamide discoloration/clasp fracture/tooth debonding, bis-acryl provisional staining (ΔE* >3.3).",
+      "source_ids": [
+        "PMC10422349",
+        "PMC4945339",
+        "PMC12653065",
+        "PMC7766189"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10422349/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4945339/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12653065/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7766189/"
+      ]
+    }
+  ],
+  "failure_modes": [
+    {
+      "id": "BULK_FRACTURE",
+      "name": "Catastrophic / Bulk Core & Connector Fracture",
+      "domain": "Mechanical"
+    },
+    {
+      "id": "VENEER_CHIPPING",
+      "name": "Veneering Ceramic Chipping & Delamination",
+      "domain": "Mechanical"
+    },
+    {
+      "id": "DEBONDING",
+      "name": "Debonding / Loss of Retention (Adhesive Failure)",
+      "domain": "Adhesive / Cementation"
+    },
+    {
+      "id": "WEAR_DEGRADATION",
+      "name": "Excessive Wear, Surface Degradation & Antagonist Enamel Wear",
+      "domain": "Tribological / Surface"
+    },
+    {
+      "id": "MARGINAL_GAP",
+      "name": "Marginal Discrepancy, Open Margin & Microleakage",
+      "domain": "Marginal / Fit"
+    },
+    {
+      "id": "SECONDARY_CARIES",
+      "name": "Secondary (Recurrent) Caries",
+      "domain": "Biological"
+    },
+    {
+      "id": "ENDODONTIC_COMPLICATION",
+      "name": "Endodontic / Pulpal Complications (Loss of Vitality & Periapical Pathosis)",
+      "domain": "Biological"
+    },
+    {
+      "id": "PERIODONTAL_SCTA",
+      "name": "Periodontal Inflammation & Supracrestal Tissue Attachment (SCTA) Violation",
+      "domain": "Biological"
+    },
+    {
+      "id": "ROOT_POST_FAILURE",
+      "name": "Vertical Root Fracture & Post-Core Failure",
+      "domain": "Biomechanical / Foundation"
+    },
+    {
+      "id": "IMPLANT_MECHANICAL",
+      "name": "Implant Prosthetic Mechanical Failure (Screw Loosening, Screw/Abutment Fracture)",
+      "domain": "Implant Mechanical"
+    },
+    {
+      "id": "IMPLANT_BIOLOGICAL",
+      "name": "Implant Biological Failure (Cement-Induced & Mechanical Peri-Implantitis)",
+      "domain": "Implant Biological"
+    },
+    {
+      "id": "REMOVABLE_FAILURE",
+      "name": "Removable Prosthesis Failure (Midline Base Fracture, Clasp Fracture, Tooth Debonding)",
+      "domain": "Removable Prosthodontics"
+    },
+    {
+      "id": "AESTHETIC_STAINING",
+      "name": "Aesthetic Failure (Discoloration, Marginal Staining, Loss of Glaze, Shade Mismatch)",
+      "domain": "Aesthetic / Optical"
+    }
+  ],
+  "failure_tree_branches": [
+    "Design & Preparation",
+    "Material & Manufacturing",
+    "Cementation & Bonding",
+    "Occlusion & Patient Factors",
+    "Biological & Foundation"
+  ],
+  "root_cause_rules": [
+    {
+      "rule_id": "BF_01",
+      "failure_mode_id": "BULK_FRACTURE",
+      "branch": "Design & Preparation",
+      "cause": "Insufficient Occlusal or Axial Wall Thickness",
+      "restorations": [
+        "FULL_CROWN",
+        "INLAY_ONLAY_OVERLAY",
+        "VENEER",
+        "ENDOCROWN"
+      ],
+      "materials": [
+        "LITHIUM_DISILICATE",
+        "ZLS",
+        "LEUCITE",
+        "FELDSPATHIC",
+        "5Y_PSZ",
+        "PICN_RNC"
+      ],
+      "base_weight": 30,
+      "supporting_evidence": [
+        {
+          "signal": "Measured occlusal thickness <1.0 mm for glass-ceramic/ZLS or <0.5 mm for 3Y-TZP",
+          "delta": 35
+        },
+        {
+          "signal": "Limited interocclusal clearance / short clinical crown",
+          "delta": 20
+        },
+        {
+          "signal": "Sharp internal line angles visible on die/scan",
+          "delta": 15
+        },
+        {
+          "signal": "Fracture origin located directly beneath central fossa/contact point",
+          "delta": 15
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Caliper-verified thickness ≥1.5 mm across occlusal table",
+          "delta": -30
+        },
+        {
+          "signal": "Material is monolithic 3Y-TZP ≥1.0 mm with no internal flaws",
+          "delta": -20
+        }
+      ],
+      "confirmatory_tests": [
+        "Measure retrieved fragment thickness at fracture origin with Iwanson/digital caliper",
+        "Inspect intaglio surface and preparation cast/STL for sharp internal line angles",
+        "Stereomicroscopy/SEM fractography to trace radial crack origin at intaglio tensile surface"
+      ],
+      "mechanism": "Reducing ceramic thickness below material-specific thresholds (<1.0 mm for ZLS/lithium disilicate crowns, <0.5 mm for 3Y-TZP) sharply elevates tensile stress at the intaglio cementation surface directly beneath functional cusps.",
+      "source_id": "PMC5741445",
+      "source_title": "Load-Bearing Capacity of Various CAD/CAM Monolithic Molar Crowns",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741445/"
+    },
+    {
+      "rule_id": "BF_02",
+      "failure_mode_id": "BULK_FRACTURE",
+      "branch": "Design & Preparation",
+      "cause": "Undersized Bridge Connector Cross-Sectional Area",
+      "restorations": [
+        "FDP_BRIDGE",
+        "IMPLANT_FDP"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "5Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE"
+      ],
+      "base_weight": 35,
+      "supporting_evidence": [
+        {
+          "signal": "Fracture located vertically through interproximal connector",
+          "delta": 40
+        },
+        {
+          "signal": "Connector cross-section <6.25 mm² (3-unit posterior zirconia) or <9 mm² (4Y/5Y/long-span)",
+          "delta": 30
+        },
+        {
+          "signal": "Sharp gingival embrasure radius (notch effect)",
+          "delta": 20
+        },
+        {
+          "signal": "Crack origin traced to gingival (tensile) side of connector",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Fracture confined strictly to abutment crown wall away from connector",
+          "delta": -35
+        },
+        {
+          "signal": "Connector area verified ≥9–12 mm² with rounded gingival embrasure",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Measure fractured connector height × width cross-sectional area with digital caliper",
+        "Stereomicroscopy of gingival embrasure for crack origin and upward hackle propagation",
+        "Review CAD file connector dimensions and embrasure fillet radii"
+      ],
+      "mechanism": "Under occlusal bending of a pontic, maximum principal tensile stress concentrates at the gingival surface of the connector; undersized connectors or sharp embrasures trigger vertical fracture propagating occlusally.",
+      "source_id": "PMC13706294",
+      "source_title": "Biaxial Flexural Strength and Fracture Behavior of Five-Unit Monolithic Zirconia FDPs (3Y-TZP, 4Y-PSZ, 5Y-PSZ)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706294/"
+    },
+    {
+      "rule_id": "BF_03",
+      "failure_mode_id": "BULK_FRACTURE",
+      "branch": "Occlusion & Patient Factors",
+      "cause": "Occlusal Overload & Parafunctional Habits (Bruxism / Clenching)",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "VENEER",
+        "INLAY_ONLAY_OVERLAY",
+        "IMPLANT_CROWN",
+        "ENDOCROWN"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "5Y_PSZ",
+        "LITHIUM_DISILICATE",
+        "ZLS",
+        "LEUCITE",
+        "FELDSPATHIC",
+        "PICN_RNC"
+      ],
+      "base_weight": 28,
+      "supporting_evidence": [
+        {
+          "signal": "Patient history of sleep/awake bruxism or clenching without nightguard",
+          "delta": 35
+        },
+        {
+          "signal": "Prominent wear facets on adjacent teeth and opposing dentition",
+          "delta": 25
+        },
+        {
+          "signal": "Premature occlusal contact or heavy non-working/excursive interference",
+          "delta": 25
+        },
+        {
+          "signal": "Absence of periodontal ligament (implant-supported) opposing rigid zirconia",
+          "delta": 15
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "No wear facets, balanced canine-guided occlusion, consistent nightguard wear",
+          "delta": -25
+        },
+        {
+          "signal": "Fracture occurred immediately after cementation before functional loading",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Articulating paper (12–40 µm) & shimstock occlusal check in MIP and lateral/protrusive excursions",
+        "Digital occlusal force analysis (T-Scan) to identify localized force spikes",
+        "Clinical bruxism screening (masseter hypertrophy, linea alba, tongue scalloping, wear facets)"
+      ],
+      "mechanism": "Cyclic parafunctional bite forces exceeding normal physiological loads accelerate subcritical crack growth (fatigue) from contact-induced Hertzian cone cracks or intaglio tensile flaws.",
+      "source_id": "PMC11245382",
+      "source_title": "Emerging Trends and Clinical Recommendations for Zirconia Ceramic Restorations",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245382/"
+    },
+    {
+      "rule_id": "BF_04",
+      "failure_mode_id": "BULK_FRACTURE",
+      "branch": "Material & Manufacturing",
+      "cause": "Improper Material Selection for Load Zone (e.g., 5Y-PSZ / Feldspathic / Leucite in Posterior)",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "INLAY_ONLAY_OVERLAY"
+      ],
+      "materials": [
+        "5Y_PSZ",
+        "FELDSPATHIC",
+        "LEUCITE",
+        "PICN_RNC"
+      ],
+      "base_weight": 30,
+      "supporting_evidence": [
+        {
+          "signal": "5Y-PSZ used in posterior multi-unit bridge or heavy molar load",
+          "delta": 35
+        },
+        {
+          "signal": "Feldspathic or leucite ceramic (<160 MPa) placed on molar without full enamel support",
+          "delta": 35
+        },
+        {
+          "signal": "PICN/resin nanoceramic placed on 3 mm over-thick implant abutment design",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "High-strength 3Y-TZP (>1000 MPa) or PFM used in posterior load zone",
+          "delta": -35
+        }
+      ],
+      "confirmatory_tests": [
+        "Verify lab prescription, batch certificate, and yttria content (3Y vs 4Y vs 5Y) or ceramic class",
+        "Cross-check restoration location (anterior vs molar) and span length against ISO 6872 class"
+      ],
+      "mechanism": "Increasing yttria to 5 mol% raises cubic phase content, eliminating transformation toughening and cutting flexural strength to ~657 MPa with low Weibull reliability (m=4.9); silicate ceramics (<160 MPa) lack posterior bulk fatigue resistance.",
+      "source_id": "PMC8712112",
+      "source_title": "Mechanical Behavior and Microstructural Characterization of 3Y-TZP, 4Y-PSZ, and 5Y-PSZ",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8712112/"
+    },
+    {
+      "rule_id": "BF_05",
+      "failure_mode_id": "BULK_FRACTURE",
+      "branch": "Material & Manufacturing",
+      "cause": "Sintering / Crystallization Error, Internal Voids, or Milling Microcracks",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "VENEER",
+        "INLAY_ONLAY_OVERLAY",
+        "ENDOCROWN"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "5Y_PSZ",
+        "LITHIUM_DISILICATE",
+        "ZLS"
+      ],
+      "base_weight": 20,
+      "supporting_evidence": [
+        {
+          "signal": "Non-manufacturer speed-sintering/crystallization furnace program used",
+          "delta": 25
+        },
+        {
+          "signal": "Chairside occlusal adjustment performed with coarse diamond bur without water/polishing",
+          "delta": 25
+        },
+        {
+          "signal": "Internal pores, voids, or machining striae visible at fracture origin under magnification",
+          "delta": 35
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Validated OEM firing log and clean defect-free fracture origin on SEM",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "SEM / stereomicroscope inspection of fracture origin for internal voids, pores, or milling grooves",
+        "Audit lab sintering/crystallization furnace calibration and firing cycle logs",
+        "Verify chairside bur grit and post-adjustment polishing history"
+      ],
+      "mechanism": "Microstructural voids, improper crystallization heat treatment, or coarse-bur grinding flaws act as Griffith critical flaws that initiate catastrophic brittle fracture well below nominal flexural strength.",
+      "source_id": "PMC11725217",
+      "source_title": "Fit Accuracy and Fracture Resistance Evaluation of Advanced Lithium Disilicate Crowns",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11725217/"
+    },
+    {
+      "rule_id": "BF_06",
+      "failure_mode_id": "BULK_FRACTURE",
+      "branch": "Cementation & Bonding",
+      "cause": "Lack of Adhesive Support / Thick Voided Cement Layer Beneath Glass-Ceramic",
+      "restorations": [
+        "VENEER",
+        "INLAY_ONLAY_OVERLAY",
+        "FULL_CROWN",
+        "ENDOCROWN"
+      ],
+      "materials": [
+        "LITHIUM_DISILICATE",
+        "ZLS",
+        "LEUCITE",
+        "FELDSPATHIC",
+        "PICN_RNC"
+      ],
+      "base_weight": 22,
+      "supporting_evidence": [
+        {
+          "signal": "Glass-ceramic cemented with conventional GIC/zinc phosphate instead of resin cement",
+          "delta": 35
+        },
+        {
+          "signal": "Large internal fit discrepancy / thick cement layer with air bubbles",
+          "delta": 25
+        },
+        {
+          "signal": "Over 50% of veneer bonding substrate is dentin rather than enamel",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Full enamel-bonded adhesive protocol with thin uniform resin cement film",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Inspect intaglio of fractured segments for cement residue, voids, or unetched glossy ceramic",
+        "Verify luting agent type and tooth substrate (enamel vs dentin) from clinical chart"
+      ],
+      "mechanism": "Silicate ceramics rely on rigid adhesive resin bonding to transfer tensile stresses into underlying tooth structure; voids or non-adhesive luting allow flexure and radial intaglio cracking.",
+      "source_id": "PMC12500350",
+      "source_title": "Effect of Incisal Height on Fracture Resistance of Lithium Disilicate and PICN Laminate Veneers",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500350/"
+    },
+    {
+      "rule_id": "VC_01",
+      "failure_mode_id": "VENEER_CHIPPING",
+      "branch": "Design & Preparation",
+      "cause": "Unsupported Veneering Porcelain Exceeding 1.5–2.0 mm (Non-Anatomical Core Design)",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "IMPLANT_CROWN",
+        "IMPLANT_FDP"
+      ],
+      "materials": [
+        "LAYERED_ZIRCONIA",
+        "PFM"
+      ],
+      "base_weight": 35,
+      "supporting_evidence": [
+        {
+          "signal": "Unsupported veneering ceramic thickness >1.5 mm (PFZ) or >2.0 mm (PFM)",
+          "delta": 40
+        },
+        {
+          "signal": "Flat/uniform-thickness coping without anatomical cusp support",
+          "delta": 25
+        },
+        {
+          "signal": "Cohesive veneer chip leaving thin porcelain layer over intact core",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Monolithic restoration with no veneering porcelain layer",
+          "delta": -100
+        },
+        {
+          "signal": "Cut-back anatomical framework verified with uniform 1.0–1.2 mm veneer thickness",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Measure chipped veneer fragment thickness with caliper",
+        "Inspect CAD framework design or radiograph for anatomical cusp support",
+        "Classify chip severity (Grade 1 polishable, Grade 2 repairable, Grade 3 replacement)"
+      ],
+      "mechanism": "Unsupported feldspathic veneer >1.5 mm lacks underlying core support and develops high tensile thermal and functional stresses; this is the #1 failure mode in layered zirconia (71.43% of failures).",
+      "source_id": "PMC11857140",
+      "source_title": "Retrospective Long-Term Survival Rate and Clinical Performance of Zirconium Oxide Restorations",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11857140/"
+    },
+    {
+      "rule_id": "VC_02",
+      "failure_mode_id": "VENEER_CHIPPING",
+      "branch": "Material & Manufacturing",
+      "cause": "Core–Veneer CTE Mismatch & Rapid Cooling Residual Thermal Stress",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "IMPLANT_CROWN",
+        "IMPLANT_FDP"
+      ],
+      "materials": [
+        "LAYERED_ZIRCONIA",
+        "PFM"
+      ],
+      "base_weight": 28,
+      "supporting_evidence": [
+        {
+          "signal": "Zirconia framework (low thermal conductivity) cooled rapidly after veneer firing",
+          "delta": 30
+        },
+        {
+          "signal": "Hand-layered porcelain used instead of pressed-over ceramic",
+          "delta": 15
+        },
+        {
+          "signal": "Spontaneous delayed chipping or crazing with minimal occlusal load",
+          "delta": 25
+        },
+        {
+          "signal": "Unmatched veneer porcelain CTE relative to core/alloy CTE",
+          "delta": 30
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Controlled slow-cooling protocol verified with OEM-matched CTE veneer",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Review lab firing schedule (cooling rate above glass transition temperature Tg)",
+        "Verify veneer porcelain brand compatibility with zirconia/alloy CTE specification",
+        "Quantitative fractography (mirror-to-flaw ratio deviation indicates residual thermal stress)"
+      ],
+      "mechanism": "Because zirconia has very low thermal conductivity, fast cooling traps tensile residual stress inside thick veneer layers; PFZ veneering porcelain also lacks leucite reinforcement (~50% lower K_Ic than PFM porcelain).",
+      "source_id": "PMC9972857",
+      "source_title": "An Engineering Perspective of Ceramics Applied in Dental Restorations (CTE & Chipping)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9972857/"
+    },
+    {
+      "rule_id": "VC_03",
+      "failure_mode_id": "VENEER_CHIPPING",
+      "branch": "Material & Manufacturing",
+      "cause": "Core–Veneer Interfacial Contamination or Metal Oxide Layer Failure",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "IMPLANT_CROWN"
+      ],
+      "materials": [
+        "PFM",
+        "LAYERED_ZIRCONIA"
+      ],
+      "base_weight": 22,
+      "supporting_evidence": [
+        {
+          "signal": "Adhesive delamination exposing clean/bare metal or bare zirconia core",
+          "delta": 40
+        },
+        {
+          "signal": "Excessive dark/flaky oxide layer on base-metal alloy (Ni-Cr/Co-Cr) or SLM surface defect",
+          "delta": 25
+        },
+        {
+          "signal": "Missing liner/wash bake or inadequate framework degassing/air-abrasion",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Purely cohesive fracture within porcelain with core completely covered by porcelain",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Stereomicroscopy / SEM + EDS of exposed interface to distinguish adhesive vs cohesive delamination",
+        "Check lab metal degassing, oxide-control, and ISO 9693 (≥25 MPa) alloy-porcelain compatibility"
+      ],
+      "mechanism": "Poor wetting, over-thick brittle metal oxide layers, or interfacial flaws drop core-veneer bond strength below ISO 9693 thresholds (25 MPa), causing adhesive delamination.",
+      "source_id": "PMC5608052",
+      "source_title": "Shear Bond Strength of Porcelain to Base-Metal Compared with Zirconia Core",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5608052/"
+    },
+    {
+      "rule_id": "VC_04",
+      "failure_mode_id": "VENEER_CHIPPING",
+      "branch": "Occlusion & Patient Factors",
+      "cause": "Concentrated Edge/Marginal Ridge Occlusal Contact & Excursive Interference",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "VENEER",
+        "IMPLANT_CROWN"
+      ],
+      "materials": [
+        "LAYERED_ZIRCONIA",
+        "PFM",
+        "FELDSPATHIC",
+        "LITHIUM_DISILICATE"
+      ],
+      "base_weight": 25,
+      "supporting_evidence": [
+        {
+          "signal": "Chip located at functional cusp tip, marginal ridge, or incisal edge",
+          "delta": 25
+        },
+        {
+          "signal": "Heavy excursive/protrusive contact directly on veneering ceramic edge",
+          "delta": 30
+        },
+        {
+          "signal": "Opposing ceramic restoration or bruxism history",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Chip located on non-functional facial/buccal surface with no occlusal contact",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Articulating paper dynamic excursion test (protrusive, working, non-working)",
+        "Intraoral replica + SEM inspection of occlusal wear facet at chip origin"
+      ],
+      "mechanism": "Sliding contact on brittle veneering porcelain edges generates Hertzian cone cracks and radial shear stress that propagate as scallop-shaped edge chips.",
+      "source_id": "PMC3086638",
+      "source_title": "Fractographic Analysis of a Dental Zirconia Framework",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3086638/"
+    },
+    {
+      "rule_id": "DB_01",
+      "failure_mode_id": "DEBONDING",
+      "branch": "Cementation & Bonding",
+      "cause": "Omission of Material-Specific Intaglio Surface Conditioning (APA + 10-MDP for Zirconia; HF + Silane for Glass-Ceramics)",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "VENEER",
+        "INLAY_ONLAY_OVERLAY",
+        "ENDOCROWN",
+        "IMPLANT_CROWN"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "5Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE",
+        "ZLS",
+        "LEUCITE",
+        "FELDSPATHIC",
+        "PICN_RNC"
+      ],
+      "base_weight": 35,
+      "supporting_evidence": [
+        {
+          "signal": "Clean intaglio surface with all cement remaining on tooth abutment (cement-restoration adhesive failure)",
+          "delta": 40
+        },
+        {
+          "signal": "Zirconia etched with HF instead of Al2O3 air-abrasion + 10-MDP primer",
+          "delta": 35
+        },
+        {
+          "signal": "Zirconia sandblasted by lab 2–3+ days prior to cementation (loss of surface energy)",
+          "delta": 20
+        },
+        {
+          "signal": "Glass-ceramic bonded without HF acid etching or fresh silane coupling agent",
+          "delta": 35
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Cement adhered firmly to intaglio surface with bare tooth exposed",
+          "delta": -30
+        },
+        {
+          "signal": "Verified chairside APC protocol (APA + 10-MDP + resin) or HF + silane immediately pre-bonding",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Visual/magnified inspection of debonded intaglio vs abutment to localize failure plane",
+        "Audit clinical bonding log (air-abrasion timing, 10-MDP primer, HF concentration/time, silane shelf life)"
+      ],
+      "mechanism": "Zirconia has no silica glass phase and cannot be HF-etched; durable adhesion requires chairside Al2O3 air-abrasion + 10-MDP phosphate monomer (forming P-O-Zr bonds). Conversely, silicate ceramics require HF dissolution + silane.",
+      "source_id": "PMC11534439",
+      "source_title": "A Comprehensive Review of Techniques for Enhancing Zirconia Bonding (APA & 10-MDP)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11534439/"
+    },
+    {
+      "rule_id": "DB_02",
+      "failure_mode_id": "DEBONDING",
+      "branch": "Cementation & Bonding",
+      "cause": "Saliva, Blood, or Moisture Contamination During Try-In & Bonding",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "VENEER",
+        "INLAY_ONLAY_OVERLAY",
+        "ENDOCROWN",
+        "POST_AND_CORE"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "5Y_PSZ",
+        "LITHIUM_DISILICATE",
+        "ZLS",
+        "FELDSPATHIC",
+        "PICN_RNC"
+      ],
+      "base_weight": 30,
+      "supporting_evidence": [
+        {
+          "signal": "No rubber dam isolation used during adhesive cementation",
+          "delta": 25
+        },
+        {
+          "signal": "Zirconia tried-in intraorally and cleaned only with water spray or phosphoric acid (phosphates block Zr sites)",
+          "delta": 35
+        },
+        {
+          "signal": "Subgingival margin with gingival bleeding/crevicular fluid seepage",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Rubber dam isolation + post-try-in APA or alkaline cleaning paste (e.g., Ivoclean) documented",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Review isolation protocol and post-try-in decontamination method in clinical notes",
+        "Inspect margin level relative to gingival sulcus and check for bleeding on probing"
+      ],
+      "mechanism": "Salivary phospholipids bind tightly to zirconium oxide, blocking 10-MDP chemical bonding; water/air spray or pumice cannot remove them—post-try-in APA or alkaline decontamination is required.",
+      "source_id": "PMC11008971",
+      "source_title": "Bonding Effectiveness of Saliva-Contaminated Monolithic Zirconia",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11008971/"
+    },
+    {
+      "rule_id": "DB_03",
+      "failure_mode_id": "DEBONDING",
+      "branch": "Cementation & Bonding",
+      "cause": "Incomplete Resin Cement Polymerization (Light Attenuation Through Opaque/Thick Ceramic)",
+      "restorations": [
+        "FULL_CROWN",
+        "INLAY_ONLAY_OVERLAY",
+        "ENDOCROWN",
+        "POST_AND_CORE"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE",
+        "ZLS"
+      ],
+      "base_weight": 22,
+      "supporting_evidence": [
+        {
+          "signal": "Light-cure-only resin cement used under opaque zirconia or thick (>1.5 mm) ceramic",
+          "delta": 40
+        },
+        {
+          "signal": "Short curing time (<40 s/surface) or uncalibrated curing light",
+          "delta": 25
+        },
+        {
+          "signal": "Soft, chalky, or washout resin cement residue found on intaglio",
+          "delta": 30
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Dual-cure resin cement cured ≥40 s per surface with calibrated LED unit",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Test curing light irradiance (mW/cm²) with dental radiometer",
+        "Probe residual cement hardness/solubility on retrieved crown and abutment",
+        "Verify cement mode (dual-cure vs light-cure-only) against restoration opacity/thickness"
+      ],
+      "mechanism": "Opaque zirconia significantly attenuates curing light energy; insufficient curing (<40 s/surface) or light-cure-only cements leave under-polymerized resin prone to hydrolytic degradation and early debonding.",
+      "source_id": "PMC10842315",
+      "source_title": "Zirconia Restoration Types, Properties, Tooth Preparation Design, and Bonding Protocols",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842315/"
+    },
+    {
+      "rule_id": "DB_04",
+      "failure_mode_id": "DEBONDING",
+      "branch": "Design & Preparation",
+      "cause": "Inadequate Retention & Resistance Form (Short Abutment <3–4 mm or Over-Tapered >12–20°)",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "IMPLANT_CROWN"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "PFM",
+        "LITHIUM_DISILICATE",
+        "CAST_METAL"
+      ],
+      "base_weight": 30,
+      "supporting_evidence": [
+        {
+          "signal": "Axial abutment wall height <3–4 mm (short clinical crown)",
+          "delta": 35
+        },
+        {
+          "signal": "Total occlusal convergence (taper) markedly >6–10° (conical prep)",
+          "delta": 30
+        },
+        {
+          "signal": "Conventional non-adhesive cement used on low-retention prep",
+          "delta": 25
+        },
+        {
+          "signal": "Cement retained mostly inside crown while smooth tapered tooth/abutment is clean",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Axial wall height ≥4 mm with 4–6° convergence angle and retentive grooves",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Measure abutment axial wall height and convergence angle on digital scan or study cast",
+        "Evaluate path of insertion and resistance to lateral dislodgment"
+      ],
+      "mechanism": "Conventional and even resin-luted full crowns depend on geometric resistance form (≥4 mm wall height, 4–6° taper); conical short preps allow rotational tipping under lateral masticatory forces.",
+      "source_id": "PMC11245382",
+      "source_title": "Emerging Trends and Clinical Recommendations for Zirconia Ceramic Restorations",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245382/"
+    },
+    {
+      "rule_id": "DB_05",
+      "failure_mode_id": "DEBONDING",
+      "branch": "Biological & Foundation",
+      "cause": "Compromised Tooth Substrate (Extensive Dentin/Sclerotic Dentin/Old Composite Core)",
+      "restorations": [
+        "VENEER",
+        "INLAY_ONLAY_OVERLAY",
+        "ENDOCROWN",
+        "POST_AND_CORE"
+      ],
+      "materials": [
+        "LITHIUM_DISILICATE",
+        "FELDSPATHIC",
+        "LEUCITE",
+        "ZLS",
+        "PICN_RNC"
+      ],
+      "base_weight": 20,
+      "supporting_evidence": [
+        {
+          "signal": "Veneer or onlay bonded predominantly to dentin (>50%) instead of enamel",
+          "delta": 30
+        },
+        {
+          "signal": "No selective enamel etching or immediate dentin sealing (IDS) performed",
+          "delta": 20
+        },
+        {
+          "signal": "Debonding occurred at tooth–cement interface leaving cement attached to ceramic",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Margins completely surrounded by etched enamel rim",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Inspect abutment surface for exposed dentin, sclerotic dentin, or failed existing composite",
+        "Check debonded restoration intaglio for attached cement + hybrid layer"
+      ],
+      "mechanism": "Bond strength to dentin degrades over time via collagen hydrolysis and MMPs, whereas enamel etching provides durable micromechanical retention and higher fracture/debonding resistance.",
+      "source_id": "PMC9760166",
+      "source_title": "Effect of Preparation Design on Marginal Adaptation and Fracture Resistance of Ceramic Restorations",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9760166/"
+    },
+    {
+      "rule_id": "WD_01",
+      "failure_mode_id": "WEAR_DEGRADATION",
+      "branch": "Material & Manufacturing",
+      "cause": "Rough / Glazed or Unpolished Chairside-Adjusted Ceramic Causing Antagonist Enamel Wear",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "INLAY_ONLAY_OVERLAY",
+        "IMPLANT_CROWN"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "5Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE",
+        "PFM"
+      ],
+      "base_weight": 35,
+      "supporting_evidence": [
+        {
+          "signal": "Accelerated wear facets observed on opposing natural enamel",
+          "delta": 35
+        },
+        {
+          "signal": "Monolithic zirconia was over-glazed instead of mechanically mirror-polished",
+          "delta": 30
+        },
+        {
+          "signal": "Chairside occlusal grinding performed after cementation without sequential diamond rubber polishing",
+          "delta": 35
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Occlusal contact area mechanically polished to mirror finish with diamond rubber polishers (unglazed)",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Inspect occlusal contact zone under loupes/optical profilometry for matte ground patches or worn glaze",
+        "Compare opposing enamel wear against contralateral unopposed teeth"
+      ],
+      "mechanism": "Glaze wears off rapidly leaving rough abrasive ceramic; mechanically polished unglazed monolithic zirconia causes the lowest enamel wear (0.124 mm) compared to PFM (0.157 mm), glazed lithium disilicate (0.238 mm), and glazed zirconia (0.272 mm).",
+      "source_id": "PMC5308066",
+      "source_title": "A Study on the Wear of Enamel Caused by Monolithic Zirconia and Other Ceramic Materials",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308066/"
+    },
+    {
+      "rule_id": "WD_02",
+      "failure_mode_id": "WEAR_DEGRADATION",
+      "branch": "Material & Manufacturing",
+      "cause": "Zirconia Low-Temperature Degradation (LTD / Hydrothermal Aging) & Phase Transformation",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "IMPLANT_CROWN"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ"
+      ],
+      "base_weight": 18,
+      "supporting_evidence": [
+        {
+          "signal": "Progressive surface roughening, microcracking, or grain pull-out after years in moist oral environment",
+          "delta": 30
+        },
+        {
+          "signal": "History of dry chairside grinding generating localized heat on zirconia",
+          "delta": 25
+        },
+        {
+          "signal": "Elevated monoclinic (m) phase fraction detected via XRD or Raman spectroscopy",
+          "delta": 40
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "5Y-PSZ high-cubic zirconia (resistant to t→m transformation)",
+          "delta": -20
+        },
+        {
+          "signal": "Restoration in service <1 year with no grinding history",
+          "delta": -20
+        }
+      ],
+      "confirmatory_tests": [
+        "Micro-Raman spectroscopy or X-ray diffraction (XRD) to quantify tetragonal-to-monoclinic (t→m) phase transformation",
+        "SEM / 3D laser profilometry of occlusal contact surfaces"
+      ],
+      "mechanism": "Exposure to oral moisture plus cyclic stress or grinding heat triggers spontaneous tetragonal-to-monoclinic (t→m) phase transformation with 3–5% volume expansion, causing surface microcracking and roughening.",
+      "source_id": "PMC7103507",
+      "source_title": "Effect of Finishing/Polishing Techniques and Low-Temperature Degradation on Translucent Zirconia",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7103507/"
+    },
+    {
+      "rule_id": "WD_03",
+      "failure_mode_id": "WEAR_DEGRADATION",
+      "branch": "Occlusion & Patient Factors",
+      "cause": "Chemical Erosion & Abrasive Wear of Polymer/Hybrid/Resin Restorations",
+      "restorations": [
+        "INLAY_ONLAY_OVERLAY",
+        "FULL_CROWN",
+        "COMPLETE_DENTURE_PROVISIONAL"
+      ],
+      "materials": [
+        "PICN_RNC",
+        "PMMA_POLYMERS"
+      ],
+      "base_weight": 25,
+      "supporting_evidence": [
+        {
+          "signal": "Cupped occlusal wear, loss of vertical dimension, or matte roughened resin/hybrid surface",
+          "delta": 30
+        },
+        {
+          "signal": "High acidic diet, GERD, or abrasive toothpaste/brushing habits",
+          "delta": 25
+        },
+        {
+          "signal": "Opposing unpolished ceramic crown accelerating polymer wear",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Restoration is monolithic zirconia or full-cast metal",
+          "delta": -35
+        }
+      ],
+      "confirmatory_tests": [
+        "Dietary & GERD erosion history screening",
+        "Intraoral scan overlay (serial 3D wear volume comparison) & surface gloss evaluation"
+      ],
+      "mechanism": "Polymeric matrices (PMMA, composite, hybrid ceramic resin phase) experience hydrolytic degradation, acid softening, and faster toothbrushing/masticatory wear than crystalline ceramics.",
+      "source_id": "PMC10422349",
+      "source_title": "Polymeric Denture Base Materials: A Review (PMMA Mechanical & Impact Properties)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10422349/"
+    },
+    {
+      "rule_id": "MG_01",
+      "failure_mode_id": "MARGINAL_GAP",
+      "branch": "Material & Manufacturing",
+      "cause": "Impression / Intraoral Scan Inaccuracy or CAD/CAM Milling & Sintering Distortion",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "VENEER",
+        "INLAY_ONLAY_OVERLAY",
+        "ENDOCROWN"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "5Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE",
+        "ZLS",
+        "PFM",
+        "CAST_METAL"
+      ],
+      "base_weight": 32,
+      "supporting_evidence": [
+        {
+          "signal": "Clinically detectable marginal gap >120 µm with sharp explorer or radiograph",
+          "delta": 40
+        },
+        {
+          "signal": "Poor gingival retraction / moisture or blood obscuring finish line during scan/impression",
+          "delta": 25
+        },
+        {
+          "signal": "Automatic finish-line detection or unadjusted CAD/CAM crown skipped lab fitting",
+          "delta": 20
+        },
+        {
+          "signal": "Traditional casting shrinkage or long-span sintering warpage",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Silicone replica or bitewing radiograph confirms marginal gap <50–80 µm all around",
+          "delta": -35
+        }
+      ],
+      "confirmatory_tests": [
+        "Sharp dental explorer tactile check + bitewing radiograph of interproximal margins",
+        "2D/3D silicone replica technique or optical microscope fit assessment",
+        "Check internal binding spots with disclosing silicone (Fit Checker)"
+      ],
+      "mechanism": "Marginal openings exceeding McLean's 120 µm clinical acceptability threshold (and even >30 µm in high-risk patients) expose luting cement to oral fluids, causing dissolution, plaque accumulation, and microleakage.",
+      "source_id": "PMC8445422",
+      "source_title": "Comparison of Internal and Marginal Fit of Crowns (120 µm Clinical Threshold)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8445422/"
+    },
+    {
+      "rule_id": "MG_02",
+      "failure_mode_id": "MARGINAL_GAP",
+      "branch": "Cementation & Bonding",
+      "cause": "Incomplete Seating During Cementation (Hydraulic Pressure / Tight Proximal Contacts)",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "INLAY_ONLAY_OVERLAY"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE",
+        "PFM",
+        "CAST_METAL"
+      ],
+      "base_weight": 26,
+      "supporting_evidence": [
+        {
+          "signal": "Uniform circumferential open margin + high occlusal contact immediately post-cementation",
+          "delta": 35
+        },
+        {
+          "signal": "Tight unadjusted interproximal contact preventing passive seating",
+          "delta": 30
+        },
+        {
+          "signal": "High-viscosity cement mixed thick or insufficient CAD cement spacer",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Crown seated passively on try-in with verified floss snap and closed margin pre-cementation",
+          "delta": -15
+        },
+        {
+          "signal": "Localized single-point margin gap with flush margins elsewhere",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Dental floss proximal contact check + bitewing radiograph showing uniform occlusal/marginal lift",
+        "Check CAD cement space setting (typically 30–50 µm) and internal fit"
+      ],
+      "mechanism": "Hydrostatic back-pressure from viscous cement, inadequate die-spacer, or binding proximal contacts elevates the restoration vertically, widening the marginal gap (self-adhesive resin cements can increase gap vs thin try-in media if seating force is inadequate).",
+      "source_id": "PMC11122281",
+      "source_title": "The Impact of Open versus Closed CAD/CAM Systems and Cementation on Marginal Gap of ZLS Crowns",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122281/"
+    },
+    {
+      "rule_id": "SC_01",
+      "failure_mode_id": "SECONDARY_CARIES",
+      "branch": "Design & Preparation",
+      "cause": "Marginal Microleakage, Cement Washout & Plaque-Retentive Overhang",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "INLAY_ONLAY_OVERLAY",
+        "ENDOCROWN",
+        "RPD"
+      ],
+      "materials": [
+        "PFM",
+        "3Y_TZP",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE",
+        "CAST_METAL",
+        "PICN_RNC"
+      ],
+      "base_weight": 32,
+      "supporting_evidence": [
+        {
+          "signal": "Radiolucency or soft dentin catch directly beneath crown/onlay margin",
+          "delta": 40
+        },
+        {
+          "signal": "Marginal gap >120 µm or overhanging/undercontoured margin trapping biofilm",
+          "delta": 30
+        },
+        {
+          "signal": "Subgingival margin difficult for patient to clean",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Intact sealed supragingival margin with no radiographic radiolucency",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Bitewing & periapical radiographs to detect sub-marginal radiolucency",
+        "Tactile explorer check around entire 360° margin + laser fluorescence/transillumination"
+      ],
+      "mechanism": "Marginal discrepancies (>30–120 µm) and cement dissolution permit bacterial biofilm ingress into the tooth-restoration interface, driving recurrent caries (accounting for ~1.7–3.2% of ceramic restoration failures).",
+      "source_id": "PMC13544153",
+      "source_title": "Influence of Prosthetic Material Type on the Survival of Tooth-Supported Fixed Prostheses",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13544153/"
+    },
+    {
+      "rule_id": "SC_02",
+      "failure_mode_id": "SECONDARY_CARIES",
+      "branch": "Occlusion & Patient Factors",
+      "cause": "High Caries Risk, Poor Oral Hygiene & Xerostomia",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "INLAY_ONLAY_OVERLAY",
+        "RPD"
+      ],
+      "materials": [
+        "PFM",
+        "3Y_TZP",
+        "LITHIUM_DISILICATE",
+        "CAST_METAL",
+        "PMMA_POLYMERS"
+      ],
+      "base_weight": 26,
+      "supporting_evidence": [
+        {
+          "signal": "High plaque index, infrequent flossing/interdental brushing around bridge pontics/RPD clasps",
+          "delta": 30
+        },
+        {
+          "signal": "Xerostomia / salivary hypofunction or high fermentable carbohydrate diet",
+          "delta": 30
+        },
+        {
+          "signal": "Multiple simultaneous carious lesions on other restored/unrestored teeth",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Excellent oral hygiene, low plaque index, isolated single-margin defect",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Plaque index / bleeding score & Caries Risk Assessment (CAMBRA)",
+        "Salivary flow rate test & medication review for xerostomia"
+      ],
+      "mechanism": "Persistent acidogenic biofilm accumulation around bridge retainers, subgingival margins, and RPD abutment clasps demineralizes cervical dentin/enamel rapidly when salivary buffering is reduced.",
+      "source_id": "PMC9520648",
+      "source_title": "Comparative Evaluation of Clinical Performance of Ceramic and Resin Partial Coverage Restorations",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9520648/"
+    },
+    {
+      "rule_id": "EC_01",
+      "failure_mode_id": "ENDODONTIC_COMPLICATION",
+      "branch": "Design & Preparation",
+      "cause": "Excessive Tooth Reduction, Thermal/Desiccation Trauma During Preparation",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "INLAY_ONLAY_OVERLAY"
+      ],
+      "materials": [
+        "LAYERED_ZIRCONIA",
+        "PFM",
+        "LITHIUM_DISILICATE",
+        "3Y_TZP"
+      ],
+      "base_weight": 30,
+      "supporting_evidence": [
+        {
+          "signal": "Aggressive axial/occlusal reduction (>2 mm) close to pulp horns on vital tooth",
+          "delta": 35
+        },
+        {
+          "signal": "Inadequate water coolant or worn burs during preparation",
+          "delta": 25
+        },
+        {
+          "signal": "Progressive thermal sensitivity escalating to spontaneous pain/necrosis post-cementation",
+          "delta": 30
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Tooth was already endodontically treated prior to crown preparation",
+          "delta": -100
+        },
+        {
+          "signal": "Conservative minimally invasive partial-coverage prep with >2 mm remaining dentin",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Pulp vitality testing (cold test with Endo-Ice & Electric Pulp Test / EPT)",
+        "Periapical radiograph & CBCT to assess pulp chamber proximity and periapical radiolucency",
+        "Percussion and palpation tenderness tests"
+      ],
+      "mechanism": "Deep crown preparations remove protective dentin thickness and expose millions of dentinal tubules; frictional heat, desiccation, and bacterial microleakage trigger irreversible pulpitis or pulpal necrosis (~3% of partial-coverage restorations and higher in full crowns).",
+      "source_id": "PMC9520648",
+      "source_title": "Comparative Evaluation of Clinical Performance of Ceramic and Resin Partial Coverage Restorations",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9520648/"
+    },
+    {
+      "rule_id": "EC_02",
+      "failure_mode_id": "ENDODONTIC_COMPLICATION",
+      "branch": "Biological & Foundation",
+      "cause": "Coronal Microleakage or Inadequate Apical Seal (<5 mm Gutta-Percha) in Endodontically Treated Teeth",
+      "restorations": [
+        "POST_AND_CORE",
+        "FULL_CROWN",
+        "ENDOCROWN"
+      ],
+      "materials": [
+        "FIBER_POST_COMPOSITE",
+        "CAST_METAL",
+        "3Y_TZP",
+        "PFM"
+      ],
+      "base_weight": 28,
+      "supporting_evidence": [
+        {
+          "signal": "Radiographic gap between apical tip of post and remaining gutta-percha",
+          "delta": 35
+        },
+        {
+          "signal": "Remaining apical gutta-percha seal <5 mm",
+          "delta": 35
+        },
+        {
+          "signal": "Periapical radiolucency or sinus tract developing after post-core crown placement",
+          "delta": 30
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Intact ≥5 mm dense apical gutta-percha seal and sealed coronal margin",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Periapical radiograph & CBCT to measure remaining apical gutta-percha length and detect post-GP voids",
+        "Percussion, palpation, and sinus tract gutta-percha tracing"
+      ],
+      "mechanism": "Disturbing the apical 5 mm gutta-percha seal during post-space preparation or leaving a void between post and obturation allows bacterial percolation and periapical pathosis.",
+      "source_id": "PMC10215107",
+      "source_title": "Dental Fiber-Post Systems: An In-Depth Review of Evolution, Stress Distribution & Bonding",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10215107/"
+    },
+    {
+      "rule_id": "PS_01",
+      "failure_mode_id": "PERIODONTAL_SCTA",
+      "branch": "Design & Preparation",
+      "cause": "Violation of Supracrestal Tissue Attachment (SCTA / Biologic Width <2.0 mm)",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "VENEER"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE",
+        "PFM",
+        "CAST_METAL"
+      ],
+      "base_weight": 38,
+      "supporting_evidence": [
+        {
+          "signal": "Bone sounding / radiographic distance from crown margin to alveolar crest <2.0 mm",
+          "delta": 45
+        },
+        {
+          "signal": "Chronic localized gingival erythema, edema, and bleeding on probing despite good hygiene",
+          "delta": 30
+        },
+        {
+          "signal": "Deep subgingival margin placed (>1.0 mm below free gingival margin) without crown lengthening",
+          "delta": 25
+        },
+        {
+          "signal": "Localized alveolar crestal bone resorption or gingival recession",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Supragingival or equigingival margin ≥2.5–3.0 mm coronal to alveolar bone crest",
+          "delta": -40
+        }
+      ],
+      "confirmatory_tests": [
+        "Bone sounding under local anesthesia with graduated periodontal probe (PCP-15) to measure margin-to-crest distance",
+        "Interproximal bitewing / parallel-profile radiograph or CBCT to verify bone crest proximity",
+        "Full 6-point periodontal probing & bleeding-on-probing (BOP) chart"
+      ],
+      "mechanism": "SCTA averages 2.04–2.05 mm (junctional epithelium + supracrestal connective tissue). Placing a margin <2.0 mm from the alveolar crest triggers chronic inflammation and osteoclastic bone resorption as the body attempts to re-establish physiologic attachment space.",
+      "source_id": "PMC11089581",
+      "source_title": "Identification, Evaluation, and Correction of Supracrestal Tissue Attachment (SCTA / Biologic Width)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11089581/"
+    },
+    {
+      "rule_id": "PS_02",
+      "failure_mode_id": "PERIODONTAL_SCTA",
+      "branch": "Design & Preparation",
+      "cause": "Overcontoured Emergence Profile / Cervical Overhang Trapping Plaque",
+      "restorations": [
+        "FULL_CROWN",
+        "FDP_BRIDGE",
+        "IMPLANT_CROWN"
+      ],
+      "materials": [
+        "LAYERED_ZIRCONIA",
+        "PFM",
+        "3Y_TZP",
+        "LITHIUM_DISILICATE"
+      ],
+      "base_weight": 26,
+      "supporting_evidence": [
+        {
+          "signal": "Bulky convex cervical emergence angle (>30° on implants or bulbous tooth crown)",
+          "delta": 35
+        },
+        {
+          "signal": "Food impaction, floss shredding, or persistent interproximal papilla inflammation",
+          "delta": 25
+        },
+        {
+          "signal": "Inadequate axial tooth reduction forcing technician to overbulk porcelain",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Flat/slender emergence profile with smooth floss passage and healthy gingiva",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Radiographic emergence angle evaluation + waxed dental floss overhang check",
+        "Periodontal probing & plaque disclosing assessment"
+      ],
+      "mechanism": "Wide/bulbous emergence profiles shield subgingival plaque from oral hygiene and compress gingival tissues, accelerating marginal bone loss and chronic gingivitis.",
+      "source_id": "PMC11651719",
+      "source_title": "Wide Restorative Emergence Angle Increases Marginal Bone Loss Around Dental Implants",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651719/"
+    },
+    {
+      "rule_id": "RP_01",
+      "failure_mode_id": "ROOT_POST_FAILURE",
+      "branch": "Biological & Foundation",
+      "cause": "Absence of Adequate Circumferential Dentin Ferrule (<1.5–2.0 mm)",
+      "restorations": [
+        "POST_AND_CORE",
+        "FULL_CROWN"
+      ],
+      "materials": [
+        "FIBER_POST_COMPOSITE",
+        "CAST_METAL",
+        "3Y_TZP",
+        "PFM"
+      ],
+      "base_weight": 38,
+      "supporting_evidence": [
+        {
+          "signal": "Remaining coronal dentin ferrule height <1.5–2.0 mm or absent on facial/palatal walls",
+          "delta": 40
+        },
+        {
+          "signal": "Coronal restoration + post dislodged as a unit or vertical root split present",
+          "delta": 30
+        },
+        {
+          "signal": "Severe structural loss in endodontically treated anterior/premolar tooth",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Verified ≥2.0 mm uniform circumferential dentin ferrule above margin",
+          "delta": -35
+        }
+      ],
+      "confirmatory_tests": [
+        "Measure remaining supragingival dentin wall height/thickness circumferentially with periodontal probe",
+        "CBCT + methylene blue dye / transillumination to rule out vertical root fracture"
+      ],
+      "mechanism": "Without a 1.5–2.0 mm dentin ferrule providing a bracing effect, functional lateral stresses concentrate directly at the post-dentin interface, causing post debonding or catastrophic vertical root fracture.",
+      "source_id": "PMC11946697",
+      "source_title": "Effect of Ferrule Height on Fracture Resistance of Endodontically Treated Teeth with Fiber Posts",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946697/"
+    },
+    {
+      "rule_id": "RP_02",
+      "failure_mode_id": "ROOT_POST_FAILURE",
+      "branch": "Material & Manufacturing",
+      "cause": "High-Modulus Cast Metal Post Wedging Stress Causing Catastrophic Vertical Root Fracture",
+      "restorations": [
+        "POST_AND_CORE",
+        "FULL_CROWN"
+      ],
+      "materials": [
+        "CAST_METAL"
+      ],
+      "base_weight": 32,
+      "supporting_evidence": [
+        {
+          "signal": "Rigid cast metal or stainless-steel post (elastic modulus >> dentin)",
+          "delta": 35
+        },
+        {
+          "signal": "Isolated deep narrow periodontal pocket (J-shaped bone defect on radiograph)",
+          "delta": 40
+        },
+        {
+          "signal": "Over-enlarged post space with thin residual radicular dentin walls",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Glass fiber post used (failures typically present as repairable debonding rather than root split)",
+          "delta": -25
+        },
+        {
+          "signal": "No isolated narrow deep probing defect and intact root on CBCT",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Circumferential narrow-pocket probing (classic isolated 8–10 mm pocket)",
+        "High-resolution CBCT for vertical root fracture & J-shaped periradicular bone loss",
+        "Surgical/microscopic direct visualization with methylene blue staining"
+      ],
+      "mechanism": "Rigid metal posts have an elastic modulus far higher than dentin, concentrating wedging tensile stress in the middle/cervical root third and producing non-repairable vertical root fractures.",
+      "source_id": "PMC10215107",
+      "source_title": "Dental Fiber-Post Systems: An In-Depth Review of Evolution, Stress Distribution & Bonding",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10215107/"
+    },
+    {
+      "rule_id": "RP_03",
+      "failure_mode_id": "ROOT_POST_FAILURE",
+      "branch": "Cementation & Bonding",
+      "cause": "Excessive Intracanal Cement Thickness / High C-Factor Shrinkage & Post Debonding",
+      "restorations": [
+        "POST_AND_CORE"
+      ],
+      "materials": [
+        "FIBER_POST_COMPOSITE"
+      ],
+      "base_weight": 28,
+      "supporting_evidence": [
+        {
+          "signal": "Wide, oval, or flared root canal restored with undersized round prefabricated fiber post",
+          "delta": 35
+        },
+        {
+          "signal": "Short post length (<6 mm) reducing retention surface",
+          "delta": 25
+        },
+        {
+          "signal": "Post pulled cleanly out of canal with voids/bubbles in thick cement sheath",
+          "delta": 35
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Anatomically relined/customized fiber post with thin uniform dual-cure cement film",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Radiographic measurement of post length, diameter fit, and cement film voids",
+        "Inspect debonded fiber post surface under magnification for resin gaps/bubbles"
+      ],
+      "mechanism": "High cavity configuration factor (C-factor) inside flared canals causes polymerization shrinkage stress and air voids in thick resin cement layers, leading to adhesive post debonding.",
+      "source_id": "PMC10215107",
+      "source_title": "Dental Fiber-Post Systems: An In-Depth Review of Evolution, Stress Distribution & Bonding",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10215107/"
+    },
+    {
+      "rule_id": "IM_01",
+      "failure_mode_id": "IMPLANT_MECHANICAL",
+      "branch": "Occlusion & Patient Factors",
+      "cause": "Abutment / Prosthetic Screw Loosening (Inadequate Preload Torque, Settling, or Off-Axis Overload)",
+      "restorations": [
+        "IMPLANT_CROWN",
+        "IMPLANT_FDP"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "PFM",
+        "LITHIUM_DISILICATE",
+        "PICN_RNC"
+      ],
+      "base_weight": 38,
+      "supporting_evidence": [
+        {
+          "signal": "Screw-retained implant crown/bridge exhibiting mobility without fixture bone loss",
+          "delta": 40
+        },
+        {
+          "signal": "Screw tightened manually without calibrated torque wrench or without 10-min retorque",
+          "delta": 30
+        },
+        {
+          "signal": "Cantilever extension, heavy excursive contacts, or bruxism on implant",
+          "delta": 30
+        },
+        {
+          "signal": "Non-original third-party abutment screw or external hex connection",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Radiograph confirms fixture mobility/osseointegration loss rather than screw mobility",
+          "delta": -40
+        }
+      ],
+      "confirmatory_tests": [
+        "Periapical radiograph perpendicular to implant-abutment interface to check microgap/seating",
+        "Remove access composite & PTFE tape; test screw engagement and retorque with calibrated torque wrench",
+        "Occlusal check with shimstock (light centric contact, zero excursive interference on single implant)"
+      ],
+      "mechanism": "Affects ~12.7% of implant-supported fixed prostheses at 5 years; settling effect, insufficient preload, and off-axis bending moments overcome screw clamping force and cause micro-unthreading.",
+      "source_id": "PMC8474706",
+      "source_title": "Prosthetic Complications of Implant-Supported Fixed Dental Prostheses (Screw Loosening)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8474706/"
+    },
+    {
+      "rule_id": "IM_02",
+      "failure_mode_id": "IMPLANT_MECHANICAL",
+      "branch": "Design & Preparation",
+      "cause": "Abutment Screw Fracture or Abutment/Framework Fracture (Non-Passive Fit & Fatigue)",
+      "restorations": [
+        "IMPLANT_CROWN",
+        "IMPLANT_FDP"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "LAYERED_ZIRCONIA",
+        "PFM",
+        "CAST_METAL"
+      ],
+      "base_weight": 26,
+      "supporting_evidence": [
+        {
+          "signal": "History of recurrent screw loosening prior to sudden complete detachment",
+          "delta": 35
+        },
+        {
+          "signal": "Non-passive multi-unit framework fit (rocking on Sheffield one-screw test)",
+          "delta": 35
+        },
+        {
+          "signal": "Stock prefabricated abutment with thin walls or zirconia abutment without Ti-base under molar load",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Passive fit confirmed radiographically and clinically; intact screw",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Periapical radiograph to confirm fractured screw fragment retained inside implant internal threads",
+        "Sheffield one-screw passivity test on multi-unit implant bridges",
+        "Inspect abutment collar/Ti-base interface under stereomicroscope"
+      ],
+      "mechanism": "Unresolved screw loosening subjects the screw shank and abutment walls to cyclic bending fatigue; non-passive multi-unit frameworks lock in permanent preload bending stresses.",
+      "source_id": "PMC13016571",
+      "source_title": "Mechanical Complications in Implant-Supported Prostheses",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13016571/"
+    },
+    {
+      "rule_id": "IB_01",
+      "failure_mode_id": "IMPLANT_BIOLOGICAL",
+      "branch": "Cementation & Bonding",
+      "cause": "Residual Subgingival Excess Cement Causing Cement-Induced Peri-Implantitis",
+      "restorations": [
+        "IMPLANT_CROWN",
+        "IMPLANT_FDP"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "4Y_PSZ",
+        "LAYERED_ZIRCONIA",
+        "LITHIUM_DISILICATE",
+        "PFM"
+      ],
+      "base_weight": 40,
+      "supporting_evidence": [
+        {
+          "signal": "Cement-retained implant crown with deep subgingival abutment margin (>1.5–2 mm)",
+          "delta": 40
+        },
+        {
+          "signal": "Radiopaque cement excess visible interproximally on periapical radiograph",
+          "delta": 45
+        },
+        {
+          "signal": "Localized bleeding on probing, suppuration, and progressive saucer-shaped bone loss",
+          "delta": 30
+        },
+        {
+          "signal": "Resin-based radiolucent cement used without venting/copy-abutment technique",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Screw-retained implant crown (zero intraoral luting cement)",
+          "delta": -100
+        },
+        {
+          "signal": "Custom abutment with equigingival/supragingival margin and zero residual cement on endoscopy",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Periapical radiograph & dental endoscope / tactile plastic-curette subgingival exploration",
+        "6-point peri-implant probing (bleeding, suppuration, pocket depth ≥6 mm)",
+        "Compare baseline delivery radiograph vs current crestal bone level"
+      ],
+      "mechanism": "Peri-implant mucosa lacks Sharpey's fiber insertion, allowing extruded cement to travel deep into the sulcus where it harbors biofilm and drives significantly higher peri-implant inflammation than screw-retained crowns.",
+      "source_id": "PMC12788577",
+      "source_title": "Assessment of Prosthodontic Complications in Screw-Retained vs. Cement-Retained Implant Crowns",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12788577/"
+    },
+    {
+      "rule_id": "IB_02",
+      "failure_mode_id": "IMPLANT_BIOLOGICAL",
+      "branch": "Biological & Foundation",
+      "cause": "Biofilm-Induced Peri-Implantitis, Wide Emergence Angle, or Implant-Abutment Microgap Contamination",
+      "restorations": [
+        "IMPLANT_CROWN",
+        "IMPLANT_FDP"
+      ],
+      "materials": [
+        "3Y_TZP",
+        "LAYERED_ZIRCONIA",
+        "PFM",
+        "CAST_METAL"
+      ],
+      "base_weight": 28,
+      "supporting_evidence": [
+        {
+          "signal": "History of periodontitis, smoking, poorly controlled diabetes, or poor plaque control",
+          "delta": 30
+        },
+        {
+          "signal": "Convex/wide restorative emergence angle (>30°) hindering hygiene access",
+          "delta": 25
+        },
+        {
+          "signal": "Prior mechanical screw loosening creating pumping microgap at implant-abutment junction",
+          "delta": 20
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Stable crestal bone levels over ≥2 years with healthy peri-implant mucosa",
+          "delta": -35
+        }
+      ],
+      "confirmatory_tests": [
+        "Periapical radiographs comparing sequential crestal bone levels",
+        "Peri-implant probing + bleeding/suppuration + plaque & emergence profile audit"
+      ],
+      "mechanism": "Bacterial colonization of the peri-implant sulcus and loose implant-abutment microgaps triggers progressive marginal bone loss; wide convex emergence angles significantly increase marginal bone loss risk.",
+      "source_id": "PMC11651719",
+      "source_title": "Wide Restorative Emergence Angle Increases Marginal Bone Loss Around Dental Implants",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651719/"
+    },
+    {
+      "rule_id": "RF_01",
+      "failure_mode_id": "REMOVABLE_FAILURE",
+      "branch": "Material & Manufacturing",
+      "cause": "PMMA Denture Base Midline / Impact Fracture (Fatigue, Surface Notches ≥16 µm, or Cold-Cure Resin)",
+      "restorations": [
+        "COMPLETE_DENTURE_PROVISIONAL",
+        "RPD"
+      ],
+      "materials": [
+        "PMMA_POLYMERS"
+      ],
+      "base_weight": 35,
+      "supporting_evidence": [
+        {
+          "signal": "Midline palatal fracture of maxillary complete denture opposing natural mandibular teeth",
+          "delta": 35
+        },
+        {
+          "signal": "Deep labial frenum notch or surface scratch/void (defects ≥16 µm sharply cut impact strength)",
+          "delta": 30
+        },
+        {
+          "signal": "Cold-cured (autopolymerized) PMMA used instead of heat-cured/milled/high-impact PMMA",
+          "delta": 25
+        },
+        {
+          "signal": "History of accidental drop onto hard floor/sink",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Metal-reinforced palatal base (Co-Cr) with intact framework",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Inspect fracture origin at labial frenum notch and measure palatal base thickness (<2 mm = thin)",
+        "Evaluate residual ridge resorption / rocking over mid-palatal torus using pressure-indicating paste (PIP)"
+      ],
+      "mechanism": "Cyclic flexural fatigue over a resorbed ridge/palatal fulcrum concentrates tensile stress at the labial frenum notch; heat-cured PMMA (92.84 MPa, K_Ic 2.06) outperforms cold-cured PMMA (84.40 MPa, K_Ic 1.63), and notches ≥16 µm dramatically reduce impact resistance.",
+      "source_id": "PMC10422349",
+      "source_title": "Polymeric Denture Base Materials: A Review (PMMA Mechanical & Impact Properties)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10422349/"
+    },
+    {
+      "rule_id": "RF_02",
+      "failure_mode_id": "REMOVABLE_FAILURE",
+      "branch": "Design & Preparation",
+      "cause": "RPD Clasp Fatigue Fracture / Permanent Deformation or Flexible Polyamide Deterioration",
+      "restorations": [
+        "RPD"
+      ],
+      "materials": [
+        "CAST_METAL",
+        "PMMA_POLYMERS"
+      ],
+      "base_weight": 32,
+      "supporting_evidence": [
+        {
+          "signal": "Repeated patient bending/adjusting of Co-Cr clasp arm or engagement of excessive undercut (>0.25 mm)",
+          "delta": 35
+        },
+        {
+          "signal": "Flexible polyamide (nylon) RPD in service >1–2 years showing clasp fracture/loss of retention",
+          "delta": 35
+        },
+        {
+          "signal": "Casting porosity or sharp bend at clasp shoulder",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Properly surveyed 0.25 mm undercut and wrought-wire/Co-Cr clasp with no porosities",
+          "delta": -25
+        }
+      ],
+      "confirmatory_tests": [
+        "Survey abutment tooth undercut depth on master cast (target 0.25 mm for Co-Cr)",
+        "Inspect fractured clasp cross-section under loupes/stereomicroscope for casting porosity"
+      ],
+      "mechanism": "Co-Cr clasps have high elastic modulus and low ductility; engaging excessive undercuts or work-hardening during adjustments triggers fatigue fracture. Flexible polyamide RPDs suffer high clasp fracture, base discoloration, and >50% replacement after 2 years.",
+      "source_id": "PMC4945339",
+      "source_title": "Flexible Removable Partial Denture Prosthesis: Clinical Problems and Replacement Causes",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4945339/"
+    },
+    {
+      "rule_id": "RF_03",
+      "failure_mode_id": "REMOVABLE_FAILURE",
+      "branch": "Material & Manufacturing",
+      "cause": "Artificial Denture Tooth Debonding from Acrylic or Flexible Polyamide Base",
+      "restorations": [
+        "COMPLETE_DENTURE_PROVISIONAL",
+        "RPD"
+      ],
+      "materials": [
+        "PMMA_POLYMERS"
+      ],
+      "base_weight": 30,
+      "supporting_evidence": [
+        {
+          "signal": "Clean adhesive separation of acrylic tooth from denture base (wax/separator contamination)",
+          "delta": 40
+        },
+        {
+          "signal": "Flexible polyamide denture base (relies solely on mechanical diatoric locks, no chemical bond)",
+          "delta": 35
+        },
+        {
+          "signal": "Heavy anterior/protrusive occlusal interference on single denture tooth",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Cohesive fracture within tooth body rather than ridge-lap interface",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Inspect ridge-lap surface of debonded tooth for residual wax, tin-foil substitute, or absent diatoric retention holes",
+        "Check denture occlusion with articulating paper for heavy anterior contact"
+      ],
+      "mechanism": "Wax residue or separating medium prevents MMA monomer diffusion into acrylic denture teeth; polyamide bases cannot chemically bond to PMMA teeth, causing frequent tooth debonding.",
+      "source_id": "PMC4945339",
+      "source_title": "Flexible Removable Partial Denture Prosthesis: Clinical Problems and Replacement Causes",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4945339/"
+    },
+    {
+      "rule_id": "AS_01",
+      "failure_mode_id": "AESTHETIC_STAINING",
+      "branch": "Material & Manufacturing",
+      "cause": "Extrinsic Staining, Water Sorption & Color Instability of Polymeric/Provisional/Hybrid Materials",
+      "restorations": [
+        "COMPLETE_DENTURE_PROVISIONAL",
+        "RPD",
+        "INLAY_ONLAY_OVERLAY",
+        "VENEER"
+      ],
+      "materials": [
+        "PMMA_POLYMERS",
+        "PICN_RNC"
+      ],
+      "base_weight": 32,
+      "supporting_evidence": [
+        {
+          "signal": "Chairside bis-acryl provisional (ΔE* >3.3 clinically perceptible) or flexible polyamide base",
+          "delta": 35
+        },
+        {
+          "signal": "Heavy daily coffee, tea, red wine, or tobacco exposure",
+          "delta": 30
+        },
+        {
+          "signal": "Unpolished porous surface accelerating pigment absorption",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Glazed/polished monolithic glass-ceramic or zirconia showing stable bulk shade",
+          "delta": -35
+        }
+      ],
+      "confirmatory_tests": [
+        "Digital spectrophotometer shade measurement (CIE L*a*b* ΔE* >3.3 clinical threshold)",
+        "Evaluate surface roughness and polish quality; verify provisional/base material class"
+      ],
+      "mechanism": "Bis-acryl composites (e.g., Protemp ΔE* 4.9) and polyamide denture bases exhibit higher water sorption and pigment uptake than CAD/CAM milled PMMA (ΔE* 2.0) or glazed ceramics.",
+      "source_id": "PMC12653065",
+      "source_title": "Color Stability and Fracture Resistance of Provisional Crown Materials (HIPC, PMMA, Bis-Acryl)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12653065/"
+    },
+    {
+      "rule_id": "AS_02",
+      "failure_mode_id": "AESTHETIC_STAINING",
+      "branch": "Cementation & Bonding",
+      "cause": "Marginal Discoloration from Resin Cement Microleakage or Amine-Induced Cement Yellowing",
+      "restorations": [
+        "VENEER",
+        "INLAY_ONLAY_OVERLAY",
+        "FULL_CROWN"
+      ],
+      "materials": [
+        "LITHIUM_DISILICATE",
+        "FELDSPATHIC",
+        "LEUCITE",
+        "ZLS",
+        "5Y_PSZ"
+      ],
+      "base_weight": 28,
+      "supporting_evidence": [
+        {
+          "signal": "Dark brown/gray line strictly confined to restoration-tooth margin",
+          "delta": 40
+        },
+        {
+          "signal": "Dual-cure amine-containing cement used beneath thin translucent laminate veneer",
+          "delta": 30
+        },
+        {
+          "signal": "Incomplete hybrid-layer resin infiltration or open enamel margin",
+          "delta": 25
+        }
+      ],
+      "refuting_evidence": [
+        {
+          "signal": "Uniform discoloration across entire bulk restoration away from margins",
+          "delta": -30
+        }
+      ],
+      "confirmatory_tests": [
+        "Transillumination & sharp explorer check along discolored margin to rule out recurrent caries",
+        "Verify cement chemistry (amine-free light-cure veneer cement vs dual-cure amine cement)"
+      ],
+      "mechanism": "Marginal microleakage admits chromogens into the resin-tooth interface, while tertiary amine co-initiators in dual-cure cements oxidize and yellow over time under thin translucent veneers.",
+      "source_id": "PMC10215107",
+      "source_title": "Dental Fiber-Post Systems: An In-Depth Review of Evolution, Stress Distribution & Bonding",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10215107/"
+    }
+  ],
+  "confirmatory_test_catalog": [
+    {
+      "test_id": "CT_OCCLUSAL",
+      "category": "Clinical — Occlusion",
+      "name": "Articulating Paper (12–40 µm), Shimstock & Digital Occlusal Analysis (T-Scan)",
+      "detects": "Premature centric contacts, excursive/non-working interferences, localized force spikes, and occlusal overload.",
+      "source_id": "PMC11245382",
+      "source_title": "Emerging Trends and Clinical Recommendations for Zirconia Ceramic Restorations",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245382/"
+    },
+    {
+      "test_id": "CT_FRACTOGRAPHY",
+      "category": "Laboratory — Forensic Fractography",
+      "name": "Stereomicroscopy / SEM Fractography & Intraoral Replica Technique",
+      "detects": "Crack origin and direction of crack propagation (DCP) via mirror-mist-hackle regions, hackle lines, wake hackle (pointing away from pores), twist hackle, arrest lines (crack hesitation), and compression curl (bending load indicator).",
+      "source_id": "PMC2504694",
+      "source_title": "Fractographic Failure Analysis of a Dental Crown Using Technical Nomenclature",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2504694/"
+    },
+    {
+      "test_id": "CT_CALIPER",
+      "category": "Laboratory / Chairside — Metrology",
+      "name": "Digital / Iwanson Caliper Thickness & Connector Area Measurement",
+      "detects": "Sub-threshold occlusal/axial ceramic thickness (<1.5 mm LD/ZLS, <0.5 mm 3Y-TZP), unsupported veneer >1.5 mm, or undersized bridge connectors (<6.25 mm²).",
+      "source_id": "PMC13706294",
+      "source_title": "Biaxial Flexural Strength and Fracture Behavior of Five-Unit Monolithic Zirconia FDPs (3Y-TZP, 4Y-PSZ, 5Y-PSZ)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706294/"
+    },
+    {
+      "test_id": "CT_MARGIN_REPLICA",
+      "category": "Clinical — Marginal & Internal Fit",
+      "name": "Sharp Explorer Check, Silicone Replica Technique & Bitewing Radiographs",
+      "detects": "Marginal gaps exceeding McLean's 120 µm clinical threshold, incomplete seating, internal binding spots, and sub-marginal recurrent caries.",
+      "source_id": "PMC8445422",
+      "source_title": "Comparison of Internal and Marginal Fit of Crowns (120 µm Clinical Threshold)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8445422/"
+    },
+    {
+      "test_id": "CT_PERIO_SCTA",
+      "category": "Clinical — Periodontal & Implant",
+      "name": "6-Point Periodontal/Peri-Implant Probing, Bone Sounding (PCP-15) & Parallel Radiographs",
+      "detects": "SCTA / biologic width violation (<2.0 mm margin-to-crest), cement-induced peri-implantitis, wide emergence angle bone loss, and isolated narrow VRF pockets.",
+      "source_id": "PMC11089581",
+      "source_title": "Identification, Evaluation, and Correction of Supracrestal Tissue Attachment (SCTA / Biologic Width)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11089581/"
+    },
+    {
+      "test_id": "CT_ENDO_CBCT",
+      "category": "Clinical — Endodontic & Structural",
+      "name": "Pulp Vitality Testing (Cold / EPT), Transillumination & High-Resolution CBCT",
+      "detects": "Pulpal necrosis, periapical pathosis, post-gutta-percha gaps (<5 mm apical seal), and vertical root fractures.",
+      "source_id": "PMC10215107",
+      "source_title": "Dental Fiber-Post Systems: An In-Depth Review of Evolution, Stress Distribution & Bonding",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10215107/"
+    },
+    {
+      "test_id": "CT_SPECTRO",
+      "category": "Laboratory — Surface & Material",
+      "name": "Micro-Raman Spectroscopy / XRD, Optical Profilometry & Spectrophotometer (CIE L*a*b*)",
+      "detects": "Zirconia t→m low-temperature degradation (LTD), 10-MDP chemical bonding peaks (1545/1562 cm⁻¹), surface roughness driving enamel wear, and clinically perceptible discoloration (ΔE* >3.3).",
+      "source_id": "PMC5642878",
+      "source_title": "Micro-Raman Vibrational Identification of 10-MDP Bond to Zirconia",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642878/"
+    }
+  ],
+  "sources": {
+    "PMC13706294": {
+      "title": "Biaxial Flexural Strength and Fracture Behavior of Five-Unit Monolithic Zirconia FDPs (3Y-TZP, 4Y-PSZ, 5Y-PSZ)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706294/"
+    },
+    "PMC11245382": {
+      "title": "Emerging Trends and Clinical Recommendations for Zirconia Ceramic Restorations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245382/"
+    },
+    "PMC6610968": {
+      "title": "Current Status on Lithium Disilicate and Zirconia: A Narrative Review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6610968/"
+    },
+    "PMC8712112": {
+      "title": "Mechanical Behavior and Microstructural Characterization of 3Y-TZP, 4Y-PSZ, and 5Y-PSZ",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8712112/"
+    },
+    "PMC11857140": {
+      "title": "Retrospective Long-Term Survival Rate and Clinical Performance of Zirconium Oxide Restorations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11857140/"
+    },
+    "PMC13544153": {
+      "title": "Influence of Prosthetic Material Type on the Survival of Tooth-Supported Fixed Prostheses",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13544153/"
+    },
+    "PMC3271854": {
+      "title": "Standardizing Failure, Success, and Survival Decisions in Clinical Studies of Ceramic and Metal-Ceramic FDPs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3271854/"
+    },
+    "PMC7084775": {
+      "title": "Glass-Ceramics in Dentistry: A Review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7084775/"
+    },
+    "PMC8461086": {
+      "title": "All-Ceramic Restorations: A Review of the Literature",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461086/"
+    },
+    "PMC6182519": {
+      "title": "Contemporary Dental Ceramic Materials, A Review: Chemical Composition, Microstructure, and Properties",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6182519/"
+    },
+    "PMC5741445": {
+      "title": "Load-Bearing Capacity of Various CAD/CAM Monolithic Molar Crowns",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741445/"
+    },
+    "PMC9760166": {
+      "title": "Effect of Preparation Design on Marginal Adaptation and Fracture Resistance of Ceramic Restorations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9760166/"
+    },
+    "PMC12500350": {
+      "title": "Effect of Incisal Height on Fracture Resistance of Lithium Disilicate and PICN Laminate Veneers",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12500350/"
+    },
+    "PMC8589618": {
+      "title": "An In-Vitro Comparison of Fracture Resistance of Three CAD/CAM Ceramic Veneer Materials",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8589618/"
+    },
+    "PMC9520648": {
+      "title": "Comparative Evaluation of Clinical Performance of Ceramic and Resin Partial Coverage Restorations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9520648/"
+    },
+    "PMC9677648": {
+      "title": "Onlays/Partial Crowns Versus Full Crowns in Restoring Posterior Teeth: Systematic Review and Meta-Analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9677648/"
+    },
+    "PMC10286427": {
+      "title": "Effect of Abutment Design on Fracture Resistance of Resin-Matrix Ceramic Implant Crowns",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286427/"
+    },
+    "PMC11534439": {
+      "title": "A Comprehensive Review of Techniques for Enhancing Zirconia Bonding (APA & 10-MDP)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11534439/"
+    },
+    "PMC10842315": {
+      "title": "Zirconia Restoration Types, Properties, Tooth Preparation Design, and Bonding Protocols",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842315/"
+    },
+    "PMC5642878": {
+      "title": "Micro-Raman Vibrational Identification of 10-MDP Bond to Zirconia",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642878/"
+    },
+    "PMC11008971": {
+      "title": "Bonding Effectiveness of Saliva-Contaminated Monolithic Zirconia",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11008971/"
+    },
+    "PMC5308066": {
+      "title": "A Study on the Wear of Enamel Caused by Monolithic Zirconia and Other Ceramic Materials",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5308066/"
+    },
+    "PMC7103507": {
+      "title": "Effect of Finishing/Polishing Techniques and Low-Temperature Degradation on Translucent Zirconia",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7103507/"
+    },
+    "PMC6784470": {
+      "title": "Monolithic Zirconia: An Update to Current Knowledge (Optical, Wear & Aging)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6784470/"
+    },
+    "PMC5608052": {
+      "title": "Shear Bond Strength of Porcelain to Base-Metal Compared with Zirconia Core",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5608052/"
+    },
+    "PMC9972857": {
+      "title": "An Engineering Perspective of Ceramics Applied in Dental Restorations (CTE & Chipping)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9972857/"
+    },
+    "PMC7766189": {
+      "title": "Mechanical Properties and Metal-Ceramic Bond Strength of Co-Cr Alloys (ISO 9693 / ISO 22674)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7766189/"
+    },
+    "PMC8445422": {
+      "title": "Comparison of Internal and Marginal Fit of Crowns (120 µm Clinical Threshold)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8445422/"
+    },
+    "PMC10756837": {
+      "title": "Marginal Discrepancy of Five Contemporary Dental Ceramics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10756837/"
+    },
+    "PMC11089581": {
+      "title": "Identification, Evaluation, and Correction of Supracrestal Tissue Attachment (SCTA / Biologic Width)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11089581/"
+    },
+    "PMC10434820": {
+      "title": "Exploring the Biological Width in Dentistry: A Comprehensive Review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10434820/"
+    },
+    "PMC3175237": {
+      "title": "Biologic Perspectives in Restorative Treatment (Biologic Width & Bone Resorption)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3175237/"
+    },
+    "PMC11946697": {
+      "title": "Effect of Ferrule Height on Fracture Resistance of Endodontically Treated Teeth with Fiber Posts",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946697/"
+    },
+    "PMC10215107": {
+      "title": "Dental Fiber-Post Systems: An In-Depth Review of Evolution, Stress Distribution & Bonding",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10215107/"
+    },
+    "PMC12788581": {
+      "title": "Fiber Post and Core Build-Up in Endodontically Treated Teeth",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12788581/"
+    },
+    "PMC8888057": {
+      "title": "Umbrella Review of Systematic Reviews on Post-Endodontic Restorations & Endocrowns",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8888057/"
+    },
+    "PMC8474706": {
+      "title": "Prosthetic Complications of Implant-Supported Fixed Dental Prostheses (Screw Loosening)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8474706/"
+    },
+    "PMC12788577": {
+      "title": "Assessment of Prosthodontic Complications in Screw-Retained vs. Cement-Retained Implant Crowns",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12788577/"
+    },
+    "PMC8928153": {
+      "title": "5-Year Retrospective Analysis of Biologic and Prosthetic Implant Complications",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8928153/"
+    },
+    "PMC13016571": {
+      "title": "Mechanical Complications in Implant-Supported Prostheses",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13016571/"
+    },
+    "PMC10422349": {
+      "title": "Polymeric Denture Base Materials: A Review (PMMA Mechanical & Impact Properties)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10422349/"
+    },
+    "PMC4945339": {
+      "title": "Flexible Removable Partial Denture Prosthesis: Clinical Problems and Replacement Causes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4945339/"
+    },
+    "PMC12653065": {
+      "title": "Color Stability and Fracture Resistance of Provisional Crown Materials (HIPC, PMMA, Bis-Acryl)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12653065/"
+    },
+    "PMC2504694": {
+      "title": "Fractographic Failure Analysis of a Dental Crown Using Technical Nomenclature",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2504694/"
+    },
+    "PMC2077838": {
+      "title": "Fractographic Ceramic Failure Analysis Using the Intraoral Replica Technique",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2077838/"
+    },
+    "PMC3086638": {
+      "title": "Fractographic Analysis of a Dental Zirconia Framework",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3086638/"
+    },
+    "PMC7250165": {
+      "title": "Using Fractal Geometry and Quantitative Fractography to Examine Failed Implants and Prostheses",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7250165/"
+    },
+    "PMC6429574": {
+      "title": "The Effect of Resin Bonding on Long-Term Success of High-Strength Ceramic Restorations & RBFDPs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6429574/"
+    },
+    "PMC11595911": {
+      "title": "Mechanical Behavior of Thin Ceramic Laminates on Central Incisors",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11595911/"
+    },
+    "PMC6825739": {
+      "title": "The Impact of Restorative Material and Ceramic Thickness on CAD/CAM Endocrowns",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6825739/"
+    },
+    "PMC8230546": {
+      "title": "Resistance to Fracture of Lithium Disilicate Restorations Crystallized with Different Ovens and Programs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8230546/"
+    },
+    "PMC11122281": {
+      "title": "The Impact of Open versus Closed CAD/CAM Systems and Cementation on Marginal Gap of ZLS Crowns",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122281/"
+    },
+    "PMC10455074": {
+      "title": "Clinical Applications and Mechanical Properties of CAD-CAM Silicate Ceramics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10455074/"
+    },
+    "PMC9314004": {
+      "title": "Overview of Several Typical Ceramic Materials for Restorative Dentistry",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9314004/"
+    },
+    "PMC11725217": {
+      "title": "Fit Accuracy and Fracture Resistance Evaluation of Advanced Lithium Disilicate Crowns",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11725217/"
+    },
+    "PMC11651719": {
+      "title": "Wide Restorative Emergence Angle Increases Marginal Bone Loss Around Dental Implants",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651719/"
+    }
+  }
+}
